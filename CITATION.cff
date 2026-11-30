@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this codebase, numerical archives, or whitepaper, please cite it using the metadata below."
+message: "If you use this codebase (MIT), numerical archives, figures, or whitepapers (CC BY 4.0), please cite this release using the metadata below."
 type: software
 title: "Unified Information-Temporal Framework (UITF v0.6.1): Relational Information Arrow, Exact Packing Redundancy, and Zero-Fit Prospective Validation"
 version: "0.6.1"
@@ -8,12 +8,9 @@ authors:
   - family-names: "Vass"
     given-names: "Károly"
     orcid: "https://orcid.org/0009-0008-8060-6892"
-    website: "https://cvk.hu"
 repository-code: "https://github.com/vasskaroly-cvk/uitf"
 url: "https://cvk.hu"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 keywords:
   - quantum darwinism
   - page-wootters mechanism
