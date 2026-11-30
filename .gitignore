@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+uitf_env/
+*.egg-info/
+
+# macOS / editors
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Temporary reproduction runs
+_repro_tmp/
+repro_run_*.log

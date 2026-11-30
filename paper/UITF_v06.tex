@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage{lmodern}
+\fi
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper, margin=2.3cm]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{uitfgreen}{HTML}{1B7A43}
+\definecolor{uitflight}{HTML}{F2F8F4}
+\definecolor{uitfgray}{HTML}{4A4A4A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=uitfgreen,
+  urlcolor=uitfgreen,
+  citecolor=uitfgreen,
+  pdftitle={Unified Information-Temporal Framework (UITF v0.6.1)},
+  pdfauthor={Karoly Vass (Karesz) - cvk.hu}
+}
+
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
+
+\titleformat{\section}
+  {\Large\bfseries\color{uitfgreen}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{uitfgray}}
+  {\thesubsection}{0.7em}{}
+
+\newcommand{\uitfbox}[1]{%
+  \vspace{0.5em}\noindent%
+  \fcolorbox{uitfgreen}{uitflight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\vspace{0.25em}\small #1\vspace{0.25em}}%
+  }%
+  \vspace{0.6em}%
+}
+
+\captionsetup{font=small, labelfont={bf,color=uitfgreen}}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
+\begin{document}
+
+% =============================================================================
+% TITLE PAGE / HEADER
+% =============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{uitfgreen} Unified Information--Temporal Framework\\[0.25em] (UITF v0.6.1)\par}
+  \vspace{0.6em}
+  {\large\color{uitfgray} Complete Integrated Specification: Relational Information Arrow on a Timeless Page--Wootters Substrate,\\
+  Exact Packing Redundancy, Sharp LIIH Horizon, Exchange-Induced Homogenization,\\
+  Zero-Fit Prospective Predictive Validation (v0.6.1), and Effective $\Phi_T$ (v0.5a) \& OSI (v0.5b) Extensions\par}
+  \vspace{0.8em}
+  {\normalsize\bfseries K\'aroly Vass (Karesz) --- \href{https://cvk.hu}{cvk.hu}\par}
+  {\small ORCID: \href{https://orcid.org/0009-0008-8060-6892}{0009-0008-8060-6892}\par}
+  \vspace{0.35em}
+  {\small\color{uitfgray} Version: 0.6.1 (Finalized, multi-audited integrated release --- 39/39 v0.6.1 release regression and verification gates PASS) \quad|\quad November 2026\par}
+  {\small\color{uitfgray} Primary English Edition \quad|\quad Hungarian companion edition: UITF\_v06\_hu.pdf\par}
+\end{center}
+
+\vspace{0.3em}
+\hrule
+\vspace{0.5em}
+
+\begin{abstract}
+\noindent
+This whitepaper specifies the integrated \textbf{v0.6.1} edition of the \emph{Unified Information--Temporal Framework} (UITF). The central operational relation of the framework is the \textbf{Relational Information Arrow} on a timeless Page--Wootters substrate, $\mathrm{Arrow}_{\mathrm{local}}(\tau_c; \Delta\tau) = [\mathcal{J}_{\mathrm{arrow}}(\tau_c+\Delta\tau) - \mathcal{J}_{\mathrm{arrow}}(\tau_c)]/\Delta\tau$, established via a six-step analytical--numerical verification chain: (1) a static Wheeler--DeWitt universe ($\|\hat{\mathcal{C}}_{\mathrm{WDW}}|\Psi\rangle\rangle\| = 9.35\times 10^{-15}$, finite Peres clock with occupied energy-level counts $d_{\mathrm{occ}}=(15, 26, 30)$ out of nominal $d_C=(41, 161, 641)$); (2) relational states along $\tau_c \in [-3, +3]$, where for real symmetric $H$ the exact identity $\mathcal{J}_{\mathrm{arrow}}(-\tau_c)=\mathcal{J}_{\mathrm{arrow}}(+\tau_c)$ renders the symmetric local arrow antisymmetric (two oppositely directed local arrows emerging from the Janus point); (3) shared pointer-basis Holevo information ($\chi_{\mathrm{ptr}}$), slice-computed pointer entropy ($H_{\mathrm{ptr}}=H(\Pi_Z(\rho_S))$), and sharp LIIH horizon saturation on exact orthogonal record copies (GHZ: $m_O=K-1$ gives $\mathrm{TD}\le 1.14\times 10^{-15}$ vs.\ $m_O=K$ giving $\mathrm{TD}=1.000000$); (4) exact bitmask-DP packing redundancy ($R_\delta^{\mathrm{pack}}$) vs.\ averaged $R_\delta^{\mathrm{rec,avg}}$ (at $\tau_c=0.75$: $-1.000\;[-1.000,\,-1.000]$); (5) $\mathcal{J}_{\mathrm{arrow}}$ and 16-digit CPMG Magnus scaling ($N_p=16\to 32$: $\epsilon_{\mathrm{op}}=4.0022\times$, $\epsilon_F=16.0056\times$, plus finite-pulse-width CPMG and XY-4); and (6) \textbf{zero-fit prospective predictive validation} within the frozen regime $6 \le \lambda \le 32$.
+
+In the environmental-dynamics section, we show that in pure dephasing $F$ and $\Xi_{\mathrm{buf}}$ are two-branch deterministic functions of $(S_S, R_\delta^{\mathrm{pack}}, \mathrm{sgn}\,c)$; redundancy is generated by the \textbf{commuting pointer-coupling algebra} (yielding $R_\delta^{\mathrm{pack}}=4, \mathcal{J}=0.6068$ even at $w_{\mathrm{sym}}=0.0852$), whereas isotropic Heisenberg $H_{EE}$ induces \textbf{exchange-induced accessibility homogenization} ($\sigma_A(1)$ collapses by $4.1\times\text{--}11.9\times$ while $\overline{\mathcal{A}}_1$ increases). We formally falsify the $m^*$-rule as a general theorem (failing on $61.5\%$ of 200 random quantum states, with both under- and overestimation counterexamples; exact only under its proven sufficient condition). The Wigner--Eckart $\Delta S=1$ accessible gap ($\Delta_{\mathrm{acc}}$) and first-order time-dependent Dyson theory ($\lambda\in[8,64]$: $\mathrm{slope}=-0.9271\pm 0.0303$, $R^2=0.99787$; breakdown for $\lambda>64$) explain the G1/G2/G3 mixture: the per-seed median exponent is stable at $-2.010 / -2.013 / -2.014$ ($M=40,80,160$), whereas the arithmetic-mean flattening observed in the finite window $[5,32]$ is driven by rare G3 realizations ($\Delta_{\mathrm{acc}} < 2|\bar{g}|/32$); up to $\lambda\le 4096$, absolute G3 leakage also decays ($N=5$: $0.112\to 2.47\times 10^{-5}$; $N=6$: $0.126\to 1.80\times 10^{-3}$), ruling out a constant asymptotic floor. Across $N=5\text{--}8$, no statistically significant size-dependent crossover shift is detected ($\Delta\lambda_{50}=+0.419\pm 0.282$, 95\% CI $[-0.092,\,1.023]$, $z=1.49$); in the $N=5$ and $N=6$ cohorts tracked up to $\lambda\le 4096$ ($M=40$), all 40 realizations reached full packing redundancy by $\lambda=128$ and $\lambda=1024$, respectively. Across $280$ independent unseen Hamiltonian realizations ($1240$ cases, $6\le\lambda\le 32$, $B=5000$ seed-cluster bootstrap), the frozen parameter-free Dyson predictor achieves $0.89\text{--}1.28\%$ median leakage error, $98.5\text{--}99.6\%$ exact integer $R_\delta^{\mathrm{pack}}$ accuracy, and on the balanced $N=6$ cohort ($194$ pos / $206$ neg) $99.8\%$ binary full-pack accuracy ($100.0\%$ sensitivity, $99.5\%\;[98.5\%,\,100.0\%]$ specificity). The v0.3--v0.4 toy models and quarantined Level-3 extensions ($\Phi_T$ PTA walls v0.5a; OSI optical noise model v0.5b) remain cleanly separated within the architecture.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\vspace{0.8em}
+\hrule
+\vspace{0.4em}
+
+% =============================================================================
+% SECTION 1: INTRODUCTION AND METHODOLOGICAL PRINCIPLES
+% =============================================================================
+\section{Introduction, Methodological Principles, and Version History (v0.1 $\to$ v0.6.1)}
+
+The Unified Information--Temporal Framework (UITF) is a formally auditable, falsifiable informational--physical research architecture \cite{vass2026}. By strategic design in v0.6.1, the provable and predictively validated core axis of the framework is the \textbf{Relational Information Arrow Theorem} on a timeless Page--Wootters substrate \cite{page1983,peres1980}; the effective metric scalar field ($\Phi_T$, v0.5a) and the Opto-Semantic Interface (OSI, v0.5b) remain isolated as empirically and information-theoretically constrained optional extensions.
+
+\subsection{Three Epistemological Levels and Four Verification Categories}
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.15em]
+  \item \textbf{Physically established mechanisms:} Unitary evolution, partial trace, von Neumann entropy, Holevo information, quantum discord, dynamical decoupling (CPMG, XY-4, spin-locking), \emph{no-communication}, Giovannetti--Holevo bosonic capacity, GMI mismatched decoding, Shannon--Kolmogorov Rate-Distortion, and Page--Wootters relational dynamics.
+  \item \textbf{Numerically tested toy models and predictive validation:} LIH, IRK ($\mathcal{A}_{\mathrm{ptr}}/\mathcal{A}_{\mathrm{opt}}$, $R_\delta^{\mathrm{pack}}/R_\delta^{\mathrm{avg}}$), local arrow of time (v0.3 + v0.6.1), non-Markovian IQDC (v0.4 + v0.6.1 Magnus), exchange-induced homogenization, first-order Dyson theory, and zero-fit prospective validation (v0.6.1).
+  \item \textbf{Original hypotheses (optional, constrained):} Effective metric $\Phi_T$ scalar field (Layer~II, v0.5a) and polychromatic OSI (Layers~V--VI, v0.5b).
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Four-tier evidentiary taxonomy applied across all test and falsification tables.}
+  \label{tab:verif_taxonomy}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Code} & \textbf{Designation} & \textbf{Methodological meaning and evidentiary weight} \\
+    \midrule
+    \texttt{IDENT} & Analytical identity & Verification of an exact mathematical identity (complementarity, Janus conjugation, sharp LIIH horizon, $\Xi_{\mathrm{buf}}$ dephasing degeneracy, \emph{no-communication}, KKT=Planck; coded \texttt{AZON} in the Hungarian edition). \\
+    \texttt{VERIF} & Numerical verification & Implementation cross-check, eigensolver residual check, or synthetic pipeline test (WDW \texttt{eigh}, Peres clock, DP vs.\ brute force, \texttt{expm} vs.\ \texttt{mesolve}, synthetic PTA). \\
+    \texttt{MOD} & Model validation & Evaluation of toy-model dynamics and out-of-sample predictive accuracy (Broadcasting vs.\ Scrambling, CPMG Magnus, Dyson $[8,64]$, prospective validation). \\
+    \texttt{EMP} & Empirical constraint & Exclusion bound or sensitivity estimate mapped from external observational data (NANOGrav 15yr, EPTA DR2, Cassini PPN, PSR~J0337+1715, GW170817). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\uitfbox{%
+  \textbf{Mandatory epistemological guardrails:} (1) Strict separation of Levels~1, 2, and 3; (2) Observer $\neq$ consciousness, $\text{Intent} = \text{local target state} + \text{selection} + \text{control}$; (3) Entanglement alone transmits zero bits of classical information; (4) Collision-free notation: $\mathcal{D}(S:F_O)$ denotes quantum discord exclusively, $\mathcal{L}_{\mathrm{diss}}$ is the dissipator, $\mathcal{M}_{\mu\nu}$ is the metric coupling functional, $B(\Phi_T)$ is the disformal coefficient, and $F_{\mathrm{sem}} \in (-\infty, 1]$ is an $R^2$-type reconstruction score unbounded from below.%
+}
+
+% =============================================================================
+% SECTION 2: ONTOLOGICAL FOUNDATION AND MATHEMATICAL CORE
+% =============================================================================
+\section{Ontological Foundation and Unified Operational Mathematical Core (v0.2--v0.6.1)}
+
+\subsection{Global Unitarity, Timeless Page--Wootters Hilbert Space, and LIH}
+In a closed quantum universe, the global von Neumann entropy remains constant at $S_{\mathrm{global}} = 0$. In the timeless Page--Wootters construction (v0.6.1), the total Hilbert space factorizes into an internal clock subsystem ($\mathcal{H}_C$), the central system ($\mathcal{H}_S$), and $N$ distinct environmental factors ($\mathcal{H}_{E_k}$):
+\begin{equation}
+  \mathcal{H}_{\mathrm{tot}} = \mathcal{H}_C \otimes \mathcal{H}_S \otimes \bigotimes_{k=1}^{N} \mathcal{H}_{E_k}, \qquad
+  \hat{\mathcal{C}}_{\mathrm{WDW}}|\Psi\rangle\rangle = (\hat{H}_C \otimes \mathbb{I}_{SE} + \mathbb{I}_C \otimes \hat{H}_{SE})|\Psi\rangle\rangle = 0
+  \label{eq:pw_wdw}
+\end{equation}
+No external time parameter enters ($\partial|\Psi\rangle\rangle / \partial t_{\mathrm{ext}} \equiv 0$); relational states emerge by conditioning on internal clock POVM eigenstates:
+\begin{equation}
+  |\psi(\tau_c)\rangle_{SE} = \frac{\langle \tau_c|_C |\Psi\rangle\rangle}{\sqrt{p(\tau_c)}}, \qquad \rho_S(\tau_c) = \operatorname{Tr}_E\big(|\psi(\tau_c)\rangle\langle\psi(\tau_c)|\big)
+  \label{eq:pw_cond}
+\end{equation}
+Under the \textbf{Local Information Horizon Principle (LIH)}, a local observer ($O$) accesses only an $m_O$-factor fragment $F_O \subset E$ ($f_O = m_O / N \in (0, 1]$), while global correlations $I(S:E) = S(\rho_S) + S(\rho_E) - S(\rho_{SE})$ remain conserved.
+
+\subsection{Pointer-Basis vs.\ Optimized Holevo Information, Four Accessibilities, and Complementarity}
+For a fixed rank-one projective measurement ($\Pi_S \in \mathcal{P}_S$), the Holevo information is $\chi_{\Pi_S}(S:F_O) = S(\rho_{F_O}) - \sum_i p_i S(\rho_{F_O\mid i})$, and the measurement discord is $\mathcal{D}_{\Pi_S}(S:F_O) = I(S:F_O) - \chi_{\Pi_S}(S:F_O) \ge 0$. The shared pointer-basis and projectively optimized Holevo quantities are:
+\begin{equation}
+  \chi_{\mathrm{ptr}}(S:F_O) = \chi(S:F_O \mid \Pi_S^{\mathrm{ptr}}), \qquad
+  \chi_{\mathrm{opt}}(S:F_O) = \max_{\Pi_S \in \mathcal{P}_S} \chi_{\Pi_S}(S:F_O)
+  \label{eq:chi_pair}
+\end{equation}
+Using the slice's own pointer entropy $H_{\mathrm{ptr}} = H(\Pi_S^{\mathrm{ptr}}(\rho_S))$ (computed per slice by default in v0.6.1; exactly $1.000\,$bit for $|+\rangle_S$ in pure dephasing, generally $< 1.0\,$bit in scrambling), we define four accessibility ratios (set to zero when $S(\rho_S)=0$):
+\begin{equation}
+  \mathcal{A}_{\mathrm{ptr}} = \frac{\chi_{\mathrm{ptr}}}{S(\rho_S)}, \quad
+  \mathcal{A}_{\mathrm{opt}} = \frac{\chi_{\mathrm{opt}}}{S(\rho_S)}, \quad
+  \mathcal{A}_{\mathrm{rec,ptr}} = \frac{\chi_{\mathrm{ptr}}}{H_{\mathrm{ptr}}}, \quad
+  \mathcal{A}_{\mathrm{rec,opt}} = \frac{\chi_{\mathrm{opt}}}{H_{\mathrm{ptr}}}
+  \label{eq:four_acc}
+\end{equation}
+Because dephasing cannot decrease von Neumann entropy ($H_{\mathrm{ptr}} \ge S(\rho_S)$), every state obeys $\mathcal{A}_{\mathrm{rec,ptr}} \le \mathcal{A}_{\mathrm{ptr}} \le 1$ and $\mathcal{A}_{\mathrm{rec,opt}} \le 1$. In a pure global state ($S_G=0$), the $F_O$-optimal measurement $\Pi^*_{F_O}$ satisfies the exact Zwolak--Zurek complementarity identity \cite{zwolak2013}:
+\begin{equation}
+  \chi_{\Pi^*}(S:F_O) + \mathcal{D}_{\Pi^*}(S:\bar{F}_O) = S(\rho_S) \quad \Longrightarrow \quad \mathcal{A}_{\mathrm{opt}}(S\mid F_O) + \frac{\mathcal{D}_{\Pi^*}(S:E\setminus F_O)}{S(\rho_S)} = 1
+  \label{eq:complementarity}
+\end{equation}
+
+\subsection{Exact Packing Redundancy ($R_\delta^{\mathrm{pack}}$) and the Two Operational Order Parameters}
+The empty set evaluates to zero in both definitions ($\delta = 0.1$). The fragment-averaged redundancies are $R_\delta^{\mathrm{avg}} = N/\min\{m \mid \overline{\mathcal{A}}_{\mathrm{opt}}(m/N) \ge 1-\delta\}$ and $R_\delta^{\mathrm{rec,avg}} = N/\min\{m \mid \overline{\mathcal{A}}_{\mathrm{rec,ptr}}(m/N) \ge 1-\delta\}$. The \textbf{exact disjoint packing redundancy} (computed via bitmask dynamic programming with minimal-mask pruning in v0.6.1, verified with $0$ discrepancies against brute force across 300 random mask sets) is:
+\begin{equation}
+  R_\delta^{\mathrm{pack}} = \max\Big\{K \;\Big|\; \exists\, F_1,\dots,F_K \subset E \text{ pairwise disjoint},\; \forall a:\; \mathcal{A}_{\mathrm{rec,ptr}}(S\mid F_a) \ge 1-\delta\Big\}
+  \label{eq:r_pack}
+\end{equation}
+The two singularity-free v0.6 order parameters (free of ad-hoc weights) and the local arrow potential are:
+\begin{align}
+  \Xi_{\mathrm{buf}}(\tau_c) &\equiv \frac{F(\tau_c)}{1 + R_\delta^{\mathrm{pack}}(\tau_c)} \in [0, 1], \nonumber\\
+  \mathcal{J}_{\mathrm{arrow}}(\tau_c; m_O, \delta) &\equiv \overline{\mathcal{A}}_{\mathrm{rec,ptr}}(m_O; \tau_c)\cdot \frac{\max(0,\, R_\delta^{\mathrm{pack}}(\tau_c) - 1)}{N - 1} \in [0, 1]
+  \label{eq:order_params}
+\end{align}
+where $F(\tau_c) = \langle\psi_S(0)\mid \rho_S(\tau_c)\mid\psi_S(0)\rangle$. The arrow potential on a single slice is a function of $(\chi_{\mathrm{ptr}}, H_{\mathrm{ptr}}, R_\delta^{\mathrm{pack}}, f_O, N)$, while the local arrow itself is explicitly defined as the finite difference between adjacent clock slices:
+\begin{equation}
+  \mathrm{Arrow}_{\mathrm{local}}(\tau_c; \Delta\tau) = \frac{\mathcal{J}_{\mathrm{arrow}}(\tau_c + \Delta\tau) - \mathcal{J}_{\mathrm{arrow}}(\tau_c)}{\Delta\tau}
+  \label{eq:arrow_diff}
+\end{equation}
+For any real symmetric $\hat{H}_{SE}$, $\mathcal{J}_{\mathrm{arrow}}(-\tau_c)=\mathcal{J}_{\mathrm{arrow}}(+\tau_c)$, making the symmetrically differenced local arrow antisymmetric: $\mathrm{Arrow}_{\mathrm{local}}(-\tau_c) = -\mathrm{Arrow}_{\mathrm{local}}(+\tau_c)$. Two oppositely directed local arrows therefore emerge from the $\tau_c=0$ Janus point, rather than a single globally privileged future direction.
+
+\textbf{Analytical guardrail on the two-branch degeneracy of $\Xi_{\mathrm{buf}}$ (IDENT):} In pure dephasing, the off-diagonal coherence of $\rho_S$ is strictly real ($c = \frac{1}{2}\langle\psi_0|\hat{Z}_{\mathrm{all}}|\psi_0\rangle \in \mathbb{R}$, $\max|\mathrm{Im}\, c| = 5.00\times 10^{-16}$), so $S_S = h_2(\frac{1}{2} + |c|)$ fixes only $|c|$, while $F_{|+\rangle} = \frac{1}{2} + c = \frac{1}{2} + \mathrm{sgn}(c)\,(h_2^{-1}(S_S) - \frac{1}{2})$ depends also on the branch sign $\mathrm{sgn}\,c$ ($\max|F - F(S_S, \mathrm{sgn}\,c)| = 6.93\times 10^{-14}$). On a single branch (e.g.\ $c \ge 0$), $\Xi_{\mathrm{buf}}$ is a deterministic function of $(S_S, R_\delta^{\mathrm{pack}})$; across both branches it carries the sign bit, and provides genuinely independent phase/basis information in non-dephasing, scrambling, or IQDC--CPMG comparisons.
+
+% =============================================================================
+% SECTION 3: CORE CLOSED TOY MODELS (v0.3 AND v0.4)
+% =============================================================================
+\section{Core Closed Toy Models: LIH/IRK (v0.3) and Local IQDC Buffer (v0.4)}
+
+Phases v0.3--v0.4 studied closed dynamics in an external time parameter $t$ starting from $|+\rangle_S \otimes |0\rangle^{\otimes N}$ across pure-dephasing spin-star broadcasting ($H_{\mathrm{broad}} = \sigma_z^{(S)}\otimes \sum_{k=1}^N g_k \sigma_x^{(E_k)}$), chaotic scrambling ($H_{\mathrm{scr}}$), and hybrid ($H(\lambda) = H_{\mathrm{broad}} + \lambda H_{EE}$, with $[H_{EE}, \mathcal{O}_S] = 0$) models.
+
+\subsection{v0.3 Results (4--8 Qubits, Projectively Optimized Metrics)}
+The \texttt{uitf\_v03\_core/sim/stress.py} runs (Figures~\ref{fig:v03_profiles}--\ref{fig:v03_stress}, Table~\ref{tab:v03_summary}) verified the complementarity identity ($\max|\Delta\mathcal{A}_{\mathrm{opt}}|=8.88\times 10^{-16}$, \texttt{IDENT}), the decoupling of decoherence from record formation (in scrambling $\langle S_S\rangle = 0.861$, yet $\langle R_\delta^{\mathrm{avg}}\rangle = 1.22$ and $\langle \overline{\mathcal{A}}_{\mathrm{opt}}(0.2)\rangle = 0.099$), late-time record erosion induced by $H_{EE}$ ($\lambda = 0.2\to 1.5$: late-time $\langle\overline{\mathcal{A}}_{\mathrm{opt}}(0.2)\rangle = 0.569 \to 0.131$), and an $11.6\times$ separation at 8 qubits ($0.522$ vs.\ $0.045$, \texttt{MOD}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v03_fig1_profiles.png}
+  \caption{v0.3 horizon profiles ($N=5$, $\delta=0.1$): homogeneous Broadcasting plateau vs.\ global Scrambling S-curve and $\mathcal{A}_{\mathrm{opt}}(S\mid F_O)$ comparison.}
+  \label{fig:v03_profiles}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v03_fig2_dynamics.png}
+  \caption{v0.3 time evolution on 6 qubits ($t\in[0,2\pi]$): $S(\rho_S)$, $R_\delta^{\mathrm{avg}}(t)$, and minimal-horizon $\overline{\mathcal{A}}_{\mathrm{opt}}(0.2)$.}
+  \label{fig:v03_dynamics}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v03_fig3_stress.png}
+  \caption{v0.3 stress tests: $H_{EE}$ record erosion ($N=5$) and finite-size scaling trend ($N=3\dots 7$, 4--8 qubits).}
+  \label{fig:v03_stress}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{v0.3 core metrics (6 qubits, $t\ge 0.5$) and 4--8 qubit finite-$N$ trend ($11.6\times$ separation at $N=7$).}
+  \label{tab:v03_summary}
+  \begin{tabular}{l c c c c c}
+    \toprule
+    \textbf{Regime / Size} & $\max S_G$ & $\langle S_S \rangle$ & $\max R_\delta^{\mathrm{avg}}$ & $\langle R_\delta^{\mathrm{avg}} \rangle$ & $\langle \overline{\mathcal{A}}_{\mathrm{opt}}(m_O\!=\!1) \rangle$ \\
+    \midrule
+    Homogeneous Broadcasting ($N=5$) & $0.0$ & $0.786$ & $5.00$ & $2.39$ & $0.613$ \\
+    Inhomogeneous Broadcasting ($N=5$) & $0.0$ & $0.996$ & $2.50$ & $1.75$ & $0.583$ \\
+    Global Scrambling ($N=5$) & $0.0$ & $0.861$ & $1.25$ & $1.22$ & $0.099$ \\
+    Inhomogeneous vs.\ Scrambling ($N=7$, 8q) & $0.0$ & -- & $3.50$ / $1.17$ & $2.15$ / $1.17$ & $0.522$ / $0.045$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{v0.4 Results (6-Qubit Local IQDC Buffering, Bath Aging, and Phase Boundary)}
+The \texttt{uitf\_v04\_core/sim/falsification.py} experiments (Figures~\ref{fig:v04_buffer}--\ref{fig:v04_fals}, Table~\ref{tab:v04_summary}) used strictly local control operators ($\max\|[\mathcal{C}, \mathcal{O}_E]\| = 0.0$, \texttt{expm} vs.\ \texttt{mesolve} $4.44\times 10^{-16}$) to demonstrate that inside an interacting non-Markovian bath ($\lambda=0.2$, $T_{\mathrm{buf}}=2.0$), both continuous spin-locking ($\Omega=20$: $\min F = 0.9880$, $\max\overline{\mathcal{A}}_{\mathrm{rec},1}=0.024$) and symmetric CPMG ($N_p=16$, on both $|+\rangle$ and 3-axis $|\psi_{\mathrm{arb}}\rangle$: $1-F < 5\times 10^{-5}$, $S_S < 5\times 10^{-4}\,$bit, $R_\delta^{\mathrm{rec,avg}}=0$) effectively buffer $S$. After release ($t>2.0$), \textbf{bath aging} emerges: at $\lambda=0.2$, the pre-mixed bath suppresses the delayed record peak ($R_{\mathrm{rec}}=1.67$ vs.\ $5.00$ at $\lambda=0$). The 2D phase map reveals a sharp 2:1 resonance valley ($\lambda_{\mathrm{res}} \propto N_p$) and Anderson--Weiss \emph{motional narrowing}; late-onset IQDC ($t_{\mathrm{on}}=0.8$) and Hahn echo ($\lambda \ge 0.4$: $F \le 0.451$, $S_S \ge 0.961$) fail to erase pre-existing records.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v04_fig1_buffer.png}
+  \caption{v0.4 IQDC buffering ($[0,2.0]$) and free release ($t>2.0$, $N=5, \lambda=0.2$): $S(\rho_S)$, $F(t)$, $\overline{\mathcal{A}}_{\mathrm{rec,opt}}(0.2)$, and $R_\delta^{\mathrm{rec,avg}}(t)$ (bath-aging comparison against $\lambda=0$).}
+  \label{fig:v04_buffer}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v04_fig2_falsification.png}
+  \caption{v0.4 falsification: 2D buffer-fidelity phase maps ($\lambda_{\mathrm{res}}\propto N_p, \Omega$ and \emph{motional narrowing}), late-onset IQDC, and adversarial Hahn echo ($\lambda\ge 0.4$ failure).}
+  \label{fig:v04_fals}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Summary of v0.4 IQDC buffering, resonance, and protocol-LIIH tests ($N=5, T_{\mathrm{buf}}=2.0$).}
+  \label{tab:v04_summary}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X c}
+    \toprule
+    \textbf{Test / Protocol} & \textbf{Measured numerical result} & \textbf{Cat.} \\
+    \midrule
+    Locality \& \texttt{expm} vs.\ \texttt{me} & $\max\|[\mathcal{C},\mathcal{O}_E]\|=0.0$, $\max S_G=0.0$, $1-|\langle\mathrm{expm}|\mathrm{me}\rangle|=4.44\times 10^{-16}$ & \texttt{IDENT/VERIF} \\
+    Active buffer ($\lambda=0.2$) & CPMG $N_p=16$ ($|+\rangle, |\psi_{\mathrm{arb}}\rangle$): $1-F<5\times 10^{-5}, R_{\mathrm{rec}}=0$; SL $\Omega=20$: $F\ge 0.9880$ & \texttt{MOD} \\
+    Bath aging ($t>2.0$) & $\lambda=0.2$: $\max\overline{\mathcal{A}}_{\mathrm{rec},1}=0.513, R_{\mathrm{rec}}=1.67$ vs.\ $\lambda=0.0$: $0.901, R_{\mathrm{rec}}=5.00$ & \texttt{MOD} \\
+    2:1 resonance \& LIIH & $N_p=2,4,8,16 \implies \lambda_{\mathrm{res}}=1,2,4,8$; Hahn echo $\lambda\ge 0.4$: $F\le 0.451, S_S\ge 0.961$ & \texttt{MOD} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+% SECTION 4: CENTRAL THEOREM — RELATIONAL INFORMATION ARROW (UITF v0.6.1)
+% =============================================================================
+\section{The Central Theorem: Relational Information Arrow on a Timeless Page--Wootters Substrate (UITF v0.6.1)}
+
+Phase v0.6.1 builds the framework's central operational relation --- the relational arrow potential and finite-difference arrow \eqref{eq:order_params}--\eqref{eq:arrow_diff} --- along a six-step analytical--numerical verification chain linking exact identities, numerical cross-checks, and out-of-sample model validation (\texttt{uitf\_v06\_core.py}, \texttt{uitf\_v06\_arrow\_sim.py}, \texttt{uitf\_v06\_phase3\_predictive\_validation.py}):
+\begin{equation}
+  \mathrm{Arrow}_{\mathrm{local}}(\tau_c; \Delta\tau) = \frac{\mathcal{J}_{\mathrm{arrow}}(\tau_c + \Delta\tau) - \mathcal{J}_{\mathrm{arrow}}(\tau_c)}{\Delta\tau}, \qquad
+  \mathcal{J}_{\mathrm{arrow}}(\tau_c) = \frac{\overline{\chi}_{\mathrm{ptr}}(f_O; \tau_c)}{H_{\mathrm{ptr}}(\tau_c)}\cdot \frac{\max(0,\, R_\delta^{\mathrm{pack}}(\tau_c) - 1)}{N - 1}
+  \label{eq:main_theorem}
+\end{equation}
+
+\subsection{Steps 1--4: Static PW Universe, Janus Identity, Sharp LIIH, and Exact Packing}
+Table~\ref{tab:v06_core_gates} documents the 6/6 verification gates of \texttt{uitf\_v06\_core.py} (v0.6.1, $0.47\,$s, \texttt{INHOM\_COUPLINGS} extended to 8 elements with $g_8 = 0.93$ and a \texttt{ValueError} guard against \texttt{n\_env > 8}, using slice-computed \texttt{h\_ptr = None} by default):
+\begin{itemize}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{Static WDW and finite Peres clock (T1, T5, VERIF):} The \texttt{eigh}-based WDW constraint residual is $9.35\times 10^{-15}$, and the relational-state error is $1.11\times 10^{-14}$. For the finite $d_C$-dimensional Salecker--Wigner--Peres clock \cite{peres1980} ($\Delta\tau=0.25$), state infidelity decreases monotonically ($d_C=41, 161, 641$: $3.31\times 10^{-2};\, 1.12\times 10^{-3};\, 1.15\times 10^{-4}$), and the WDW quantization residual matches the full tensor-space residual exactly ($1.15\times 10^{-2}$). \textbf{Critical diagnostic:} the number of distinct, actually occupied clock energy levels for nominal $d_C=(41, 161, 641)$ is $d_{\mathrm{occ}} \equiv |\{k_\alpha : |c_\alpha| > 10^{-12}\}| = (15, 26, 30)$ ($d_{\mathrm{occ}}/d_C = 0.37;\, 0.16;\, 0.05$; exported under key \texttt{d\_eff} in code, distinct from participation rank), with zero spectral clipping ($\max|E_\alpha| = 5.31 < 11.42$; guarded by \texttt{allow\_clipping=False}).
+  \item \textbf{Janus conjugation identity (T2, IDENT):} For real symmetric $\hat{H}_{SE}$ and real $|\psi_0\rangle$, $|\psi(-\tau_c)\rangle = |\psi(+\tau_c)\rangle^*$ holds identically; because all entropy, fidelity, and Holevo functionals are invariant under complex conjugation, $\max|\Delta(\pm 0.65)| = 0.00$ follows automatically (including for scrambling).
+  \item \textbf{Slice-level $H_{\mathrm{ptr}}$ and sharp LIIH horizon saturation (T3, T4, IDENT):} In a scrambling state ($t=1$), the true pointer entropy is $H_{\mathrm{ptr}} = 0.5534 < 1.0$, eliminating the under-normalization bias of a hardcoded $1.0$ denominator. Gate \texttt{T4} establishes \textbf{sharpness of the LIIH horizon bound}: for $R_\delta^{\mathrm{pack}} = K = 5$ GHZ records, every $m_O = K - 1 = 4$ horizon ($S+E_{1..4}$ and $S+E_{2..5}$) yields trace distance $\mathrm{TD} = (1.14\times 10^{-15};\, 9.44\times 10^{-16})$ between $|+\rangle$ and $|-\rangle$ (indistinguishable), whereas at $m_O = K = 5$, $\mathrm{TD} = 1.000000$ (perfect distinguishability). \emph{Scope clarification:} exact zero-TD sharpness applies to perfectly orthogonal ($\delta=0$) GHZ record copies; for approximate $\delta=0.1$ records ($R_\delta^{\mathrm{pack}}=K$), $(K-1)$-fragment indistinguishability holds up to a $\delta$-dependent bound.
+  \item \textbf{16-digit CPMG Magnus scaling (T6, VERIF/MOD):} At $\lambda=0.2, T_{\mathrm{buf}}=2.0$, $N_p=16$ yields $\epsilon_F = 1.35\times 10^{-6}$, $S_S = 2.83\times 10^{-5}\,$bit, and $\epsilon_{\mathrm{op}} = 1.93\times 10^{-3}$; doubling $N_p = 16 \to 32$ gives scaling ratios $\epsilon_{\mathrm{op}} = 4.0022\times$ ($O(\tau^2)$) and $\epsilon_F = 16.0056\times$ ($O(\tau^4)$).
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Six-gate verification suite results of \texttt{uitf\_v06\_core.py} (v0.6.1, 0.47\,s, 6/6 PASS).}
+  \label{tab:v06_core_gates}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X c}
+    \toprule
+    \textbf{Gate} & \textbf{Verified proposition} & \textbf{Measured numerical result} & \textbf{Cat.} \\
+    \midrule
+    T1 & WDW \texttt{eigh} \& PW evolution & $\|\hat{\mathcal{C}}_{\mathrm{WDW}}|\Psi\rangle\rangle\|=9.35\times 10^{-15}$, $\|\psi_{\mathrm{PW}}-\psi_{\mathrm{expm}}\|=1.11\times 10^{-14}$ & \texttt{VERIF} \\
+    T2 & Janus conjugation (real $H$) & $\max|\Delta(\pm 0.65)|=0.00$, $R_{\mathrm{pack}}=(4,4)$, $\mathcal{J}=0.667$ & \texttt{IDENT} \\
+    T3 & $\chi_{\mathrm{ptr}}\le\chi_{\mathrm{opt}}$, slice $H_{\mathrm{ptr}}$, DP & GHZ $R=5$; Scr($t=1$) $H_{\mathrm{ptr}}=0.5534$, $R=0$, $\max(\mathrm{opt}-\mathrm{ptr})=0.033$; synth.\ $R=3$ & \texttt{IDENT/VERIF} \\
+    T4 & Sharp LIIH horizon bound & $m_O=K-1$: $\mathrm{TD}=(1.14\times 10^{-15};\,9.44\times 10^{-16})$ vs.\ $m_O=K$: $\mathrm{TD}=1.000000$ & \texttt{IDENT} \\
+    T5 & Finite Peres clock + $d_{\mathrm{occ}}$ & $\mathrm{infid}=(3.31\times 10^{-2};\,1.12\times 10^{-3};\,1.15\times 10^{-4})$, $d_{\mathrm{occ}}=(15, 26, 30)$, no clip & \texttt{VERIF} \\
+    T6 & 16-digit CPMG Magnus & $N_p=16$: $\epsilon_F=1.35\times 10^{-6}, \epsilon_{\mathrm{op}}=1.93\times 10^{-3}$; $16\to 32$: $4.0022\times / 16.0056\times$ & \texttt{VERIF/MOD} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Step 5: Symmetric Janus Arrow, Multi-Seed Robustness, Phase Map, and Finite Pulses}
+\texttt{uitf\_v06\_arrow\_sim.py} (\texttt{h\_ptr=None}, \texttt{10/10} A5 regression gates PASS, $15.58\,$s) executed four symmetric relational trajectories ($\tau_c \in [-3, +3]$, WDW residual $\le 1.52\times 10^{-14}$), 12-seed $H_{EE}$ and $H_{\mathrm{scr}}$ ensembles ($B=5000$ bootstrap CI), a 2D $(\lambda_{EE}\in[0,6]\times \tau_c\in[-3,3])$ phase map, finite Peres-clock convergence ($d_C = 21\dots 1281$), and finite-pulse-width (5\% duty) CPMG alongside standard XY-4 (X--Y--X--Y) simulations (Figures~\ref{fig:v06_fig1}--\ref{fig:v06_fig2}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig1_janus_arrow.png}
+  \caption{UITF v0.6.1 relational Janus arrow ($\tau_c \in [-3, +3]$) across four regimes (Homogeneous, Inhomogeneous+$H_{EE}$, Scrambling with true slice-$H_{\mathrm{ptr}}$, clock-synchronized IQDC/CPMG) and 12-seed ensemble robustness ($B=5000$ 95\% bootstrap CI). In scrambling, $R_\delta^{\mathrm{pack}}\le 1$ forces $\mathcal{J}_{\mathrm{arrow}} \equiv 0$; at the $H_{EE}$ IRK peak ($\tau_c = \pm 0.75$), $R_\delta^{\mathrm{pack}} - R_\delta^{\mathrm{rec,avg}} = -1.000\;[-1.000,\,-1.000]$.}
+  \label{fig:v06_fig1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig2_phase_magnus.png}
+  \caption{2D $(\lambda_{EE}\in[0,6]\times\tau_c)$ phase maps of $\mathcal{J}_{\mathrm{arrow}}$ and $\Xi_{\mathrm{buf}}$ (active ridge $\mathcal{J}>0$: $\Xi_{\mathrm{buf}}\in[0.0831,\,0.1885]$), CPMG Magnus log-log slopes ($\epsilon_{\mathrm{op}}: -2.0050$, $\epsilon_F: -4.0058$), finite Peres-clock convergence ($d_C\le 1281$), and 5\% duty finite-width CPMG vs.\ XY-4 sensitivity.}
+  \label{fig:v06_fig2}
+\end{figure}
+
+In the A2 multi-seed audit ($\tau_{\mathrm{opt}} = 1.5$, slice-level $H_{\mathrm{ptr}}$), projective optimization yields only a small gain under $H_{EE}$ ($\Delta\mathcal{A} = 0.0050\;[0.0021,\,0.0091]$, pointer $\mathcal{A}_{\mathrm{rec,ptr}}=0.4485$), but a substantially larger gain in scrambling ($\Delta\mathcal{A} = 0.0476\;[0.0354,\,0.0598]$, pointer $0.0711 \to 0.1187$). While the signed time-average masks the discrepancy between $R_\delta^{\mathrm{pack}}$ and $R_\delta^{\mathrm{rec,avg}}$ ($-0.027\;[-0.082,\,+0.029]$), both the absolute time-average ($|R_{\mathrm{pack}} - R_{\mathrm{avg}}| = 0.4111\;[0.3906,\,0.4317]$) and the $\tau_c = 0.75$ IRK peak ($-1.000\;[-1.000,\,-1.000]$) confirm their structural divergence. Under finite-width CPMG ($5\%$ duty), non-commuting pulse-window errors stall $\epsilon_{\mathrm{op}}$ within $0.05\text{--}0.25$, whereas XY-4 at $1\%$ duty preserves $\epsilon_{\mathrm{op}} = 1.28\times 10^{-2}$.
+
+\subsection{Step 6: Independent Zero-Fit Prospective Predictive Validation (Phase 3 v2)}
+The concluding milestone of the verification chain is \textbf{blind prospective validation without post-hoc curve fitting} (\texttt{uitf\_v06\_phase3\_predictive\_validation.py}, \texttt{3/3} P0 gates PASS, $7.66\,$s). Every auxiliary parameter (\texttt{FROZEN\_PARAMETERS}: \texttt{n\_free\_fitted\_params = 0}, $\delta=0.1$, and the analytical Phase~2e Dyson boundaries $2|\bar{g}|/\lambda$ and $2|\bar{g}|/32$) was frozen prior to evaluating the new cohorts. In Stage~1, \textbf{solely from static $H_E$ and $\delta\hat{B}_E$ operators} (without any coupled $H_{SE}(\lambda)$ time evolution), the predictor constructs the simultaneous $(H_E, \hat{S}_x)$ eigenbasis and the renormalized first-order time-dependent Dyson state $|\psi_{\mathrm{Dyson}}^{(1)}(\lambda, \tau_c)\rangle$ (achieving $27.3\times$ lower state infidelity at $\lambda=16$ than the zeroth-order Dicke approximation: $8.56\times 10^{-3} \to 3.13\times 10^{-4}$), forecasting $L_{\mathrm{pred}}$, $\overline{\mathcal{A}}_1^{\mathrm{pred}}$, $\sigma_A^{\mathrm{pred}}(1)$, $R_\delta^{\mathrm{pack,pred}}$, and $\mathcal{J}_{\mathrm{arrow}}^{\mathrm{pred}}$. Exact coupled Page--Wootters evolution is executed only afterward.
+
+Within the frozen, non-overlapping validity window ($6 \le \lambda \le 32$, since for $\lambda > 32$ the $G_1$ and $G_3$ boundaries would overlap), accuracy was assessed across \textbf{three independent unseen cohorts} (\texttt{280} unseen Hamiltonian realizations, \texttt{1240} test cases), using \textbf{Hamiltonian-seed cluster bootstrap ($B=5000$)} confidence intervals AND a strictly independent 1-slice-per-seed Clopper--Pearson control (Table~\ref{tab:v06_phase3}, Figure~\ref{fig:v06_fig11}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.0pt}
+  \caption{Zero-fit prospective predictive validation (Phase 3 v2, \texttt{MOD}, $B=5000$ seed-cluster 95\% CI and independent 1-slice/seed Clopper--Pearson control; \texttt{n\_free\_fitted\_params = 0}).}
+  \label{tab:v06_phase3}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Cohort (seed/case)} & \textbf{Leak med.} & \textbf{$R_\delta^{\mathrm{pack}}$ exact} & \textbf{$\mathcal{J}$ $R^2$} & \textbf{Sens / Spec} & \textbf{1-slice/seed (CP 95\%)} \\
+    \midrule
+    A: $N=5$, new $H_{EE}$ (120/720) & $1.15\%$ $[0.91,1.42]$ & $99.6\%$ $[99.0,100]$ & $0.979$ $[0.95,1.00]$ & $99.8\%$ / $99.1\%$ $[96.9,100]$ & $(12;0.65)$: $119/120$ $[95.4,100]$, Spec $[86.3,100]$ \\
+    B: $N=5$, new $g_k, H_{EE}$ (60/120) & $0.89\%$ $[0.68,1.45]$ & $99.2\%$ $[97.5,100]$ & $0.982$ $[0.91,1.00]$ & $100\%$ / $94.7\%$ $[81.2,100]$ & $(8;0.75)$: $59/60$ $[91.1,100]$, leak $1.13\%$ \\
+    C: $N=6$ balanced (100/400) & $1.28\%$ $[1.04,1.55]$ & $98.5\%$ $[97.2,99.5]$ & $0.990$ $[0.98,1.00]$ & $100\%$ / $99.5\%$ $[98.5,100]$ & $(6;0.65)$ ($35+/65-$): $98/100$, Spec $[91.7,100]$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig11_prospective_prediction.png}
+  \caption{UITF v0.6.1 / Phase 3 v2 zero-fit prospective validation (280 independent unseen Hamiltonian realizations, 1240 cases, $B=5000$ seed-cluster CI). On the balanced $N=6$ Cohort C ($194$ pos / $206$ neg, $R=3..6$), exact integer $R_\delta^{\mathrm{pack}}$ accuracy is $98.5\%$ ($100\%$ within $\pm 1$), and binary full-pack ($R=6$) classification achieves $99.8\%$ accuracy ($399/400$), $100.0\%$ $[100.0,\,100.0]$ sensitivity, and $99.5\%$ $[98.5,\,100.0]$ specificity.}
+  \label{fig:v06_fig11}
+\end{figure}
+
+% =============================================================================
+% SECTION 5: ENVIRONMENTAL DYNAMICS — HOMOGENIZATION, DYSON, CROSSOVER
+% =============================================================================
+\section{Environmental Dynamics: Exchange-Induced Homogenization, Dyson Theory, Spectral Mixture, and Falsification (v0.6.1 Phase 2b--2i)}
+
+The 2D phase map (Figure~\ref{fig:v06_fig2}) revealed that an isotropic $SU(2)$-invariant Heisenberg bath ($H_{EE} = \sum_{1\le i<j\le N} J_{ij}\,\vec{\sigma}^{(E_i)}\!\cdot\!\vec{\sigma}^{(E_j)}$) erodes late-time recurrence wings at intermediate coupling ($\lambda_{EE} \in [0.2,\, 2.0]$), yet at stronger coupling ($\lambda_{EE} \gtrsim 4.5$ on the base seed) elevates $R_\delta^{\mathrm{pack}}$ from $4$ to $5$ ($\mathcal{J}_{\mathrm{arrow}} = 0.9717$). Causal and falsifiable dissection of this mechanism was carried out in Phases~2b--2i (\texttt{spinlock\_study}, \texttt{spectral\_crossover}, \texttt{rigorous\_verification}, \texttt{phase2e..2i}).
+
+\subsection{Formal Specification of the Spectral Gap and First-Order Time-Dependent Dyson Predictor}
+The hybrid Hamiltonian is $H_{SE}(\lambda) = \sigma_z^{(S)} \otimes \hat{B}_E + \mathbb{I}_S \otimes \lambda \hat{H}_E$, where the bath coupling operator splits into a homogeneous and a zero-mean inhomogeneous term:
+\begin{equation}
+  \hat{B}_E = \sum_{k=1}^{N} g_k\,\sigma_x^{(E_k)} = 2\bar{g}\,\hat{S}_x + \delta\hat{B}_E, \qquad
+  \bar{g} = \frac{1}{N}\sum_{k=1}^{N} g_k, \qquad
+  \delta\hat{B}_E = \sum_{k=1}^{N} (g_k - \bar{g})\,\sigma_x^{(E_k)}, \qquad
+  \hat{S}_x = \frac{1}{2}\sum_{k=1}^{N} \sigma_x^{(E_k)}
+  \label{eq:be_decomp}
+\end{equation}
+The perturbative splitting is $H_{SE}(\lambda) = H_0(\lambda) + V$, with $H_0(\lambda) = 2\bar{g}\,\sigma_z^{(S)}\otimes \hat{S}_x + \mathbb{I}_S \otimes \lambda \hat{H}_E$ and $V = \sigma_z^{(S)} \otimes \delta\hat{B}_E$. Because $[\hat{H}_E, \hat{S}_E^2] = 0$ and $[\hat{H}_E, \hat{S}_x] = 0$, the maximally symmetric $S = N/2$ Dicke sector ($N+1$ states, basis matrix $D$, projector $\hat{P}_{\mathrm{sym}} = D^\dagger D$, weight $w_{\mathrm{sym}} = \langle\psi|\mathbb{I}_S\otimes\hat{P}_{\mathrm{sym}}|\psi\rangle$) is exactly degenerate under $\hat{H}_E$ (energy $E_{\mathrm{sym}}$), and a simultaneous $(\hat{H}_E, \hat{S}_x)$ eigenbasis $\{|a, m_x\rangle\}$ exists.
+
+\textbf{Wigner--Eckart $\Delta S = 1$ selection rule:} Because $\delta\hat{B}_E$ is a linear combination of single-spin $\sigma_x^{(E_k)}$ operators, it transforms as a rank-1 spherical tensor under global $SU(2)$ rotations. By the Wigner--Eckart theorem, $\langle S', m' | \delta\hat{B}_E | S=N/2, m \rangle = 0$ for all $|S' - N/2| > 1$, and since $\hat{P}_{\mathrm{sym}}\delta\hat{B}_E\hat{P}_{\mathrm{sym}} = 0$, first-order coupling connects exclusively to the $S = N/2 - 1$ sector (numerically verified to \texttt{acc\_S2\_err} $< 10^{-11}$). The full and coupling-accessible spectral gaps and the second-order perturbative weight are:
+\begin{align}
+  \Delta_{\mathrm{all}} &= \min_{a \notin S=N/2} |E_a - E_{\mathrm{sym}}|, &
+  \Delta_{\mathrm{acc}} &= \min_{a \notin S=N/2,\; c_a > 10^{-10}} |E_a - E_{\mathrm{sym}}|, \label{eq:gaps_def}\\
+  c_a &= \|D\,\delta\hat{B}_E\,|v_a\rangle\|_2, &
+  \Gamma_{\mathrm{pert}} &= \sum_{a \notin S=N/2,\; c_a > 10^{-10}} \frac{c_a^2}{(E_a - E_{\mathrm{sym}})^2} \label{eq:gamma_def}
+\end{align}
+The $|0\rangle_S$ ($s=+1$) and $|1\rangle_S$ ($s=-1$) branches evolve independently under $H_{0,s} = 2 s \bar{g}\hat{S}_x + \lambda\hat{H}_E$ and $V_s = s\,\delta\hat{B}_E$, with $|0\rangle^{\otimes N} = \sum_{m_x'} d_{m_x'} |N/2, m_x'\rangle$. In the interaction picture, the first-order time-dependent Dyson amplitude ($M_{a,m_x'} = \langle a, m_x | \delta\hat{B}_E | N/2, m_x' \rangle$, $\omega_{a,m_x',s} = \lambda(E_a - E_{\mathrm{sym}}) + 2 s \bar{g}(m_x - m_x')$) is:
+\begin{equation}
+  A_{a,s}^{(1)}(\lambda, \tau_c) = -i s \sum_{m_x'} d_{m_x'} M_{a,m_x'} \int_0^{\tau_c} e^{i\omega_{a,m_x',s} t}\,dt
+  = -i s \tau_c \sum_{m_x'} d_{m_x'} M_{a,m_x'} e^{\frac{i}{2}\omega_{a,m_x',s}\tau_c}\,\mathrm{sinc}\!\left(\frac{\omega_{a,m_x',s}\tau_c}{2\pi}\right)
+  \label{eq:dyson_amp}
+\end{equation}
+Transforming back to the Schr\"odinger picture and normalizing each branch gives the first-order Dyson state and predicted leakage ($L_s^{(1)} = \sum_{a\notin\mathrm{sym}} |A_{a,s}^{(1)}|^2$):
+\begin{equation}
+  |\phi_{\mathrm{Dyson},s}^{(1)}(\tau_c)\rangle = \frac{e^{-i H_{0,s}\tau_c}\big(|0\rangle^{\otimes N} + \sum_{a\notin\mathrm{sym}} A_{a,s}^{(1)}|a\rangle\big)}{\sqrt{1 + L_s^{(1)}}}, \qquad
+  L_{\mathrm{Dyson}}^{(1)} = \frac{1}{2}\big(L_+^{(1)} + L_-^{(1)}\big), \qquad
+  L_{\mathrm{pred}} = \frac{1}{2}\sum_{s=\pm 1}\frac{L_s^{(1)}}{1 + L_s^{(1)}}
+  \label{eq:dyson_state}
+\end{equation}
+For $6 \le \lambda \le 32$, spectral classification depends strictly on $\Delta_{\mathrm{acc}}$: $G_1$ ($\Delta_{\mathrm{acc}} \ge 2|\bar{g}|/\lambda$), $G_2$ ($2|\bar{g}|/32 \le \Delta_{\mathrm{acc}} < 2|\bar{g}|/\lambda$), and $G_3$ ($\Delta_{\mathrm{acc}} < 2|\bar{g}|/32$, fraction $p_{\mathrm{deg}} \equiv |G_3|/M$), while $\Gamma_{\mathrm{pert}}$ serves as a separate continuous predictor.
+
+\subsection{Commuting Pointer Algebra, Exchange Homogenization, and Falsification of the $m^*$-Rule}
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{Dicke-subspace isolation vs.\ $SU(2)$-breaking control (Figure~\ref{fig:v06_fig3}):} With isotropic $H_{EE}$, $w_{\mathrm{sym}}$ rises from $0.8190$ ($\lambda=0$) to $0.9915$ ($\lambda=16$). Under Frobenius-norm-matched, $SU(2)$-breaking $H_{EE}^{\mathrm{aniso}}$, $w_{\mathrm{sym}}$ drops to $0.16\text{--}0.35$ and $\mathcal{J}_{\mathrm{arrow}}$ collapses to $0.0000$ already at $\lambda=1.0$ ($P(R=N)=0.00$ across $M=40$ seeds).
+  \item \textbf{True source of redundancy and exchange homogenization (Figures~\ref{fig:v06_fig8}--\ref{fig:v06_fig10}):} On the sign-alternating (\texttt{F1}, $\bar{g}=0$) branch at $\lambda=0$, $R_\delta^{\mathrm{pack}} = 4$ and $\mathcal{J}_{\mathrm{arrow}} = 0.6068$ occur despite $w_{\mathrm{sym}} = 0.0852$ --- proving that Dicke weight is \textbf{not necessary} for IRK; redundancy is created by the \textbf{commuting pointer-coupling algebra}. Isotropic $H_{EE}$ drives \textbf{exchange-induced accessibility homogenization}: between $\lambda=0$ and $\lambda=8$, the single-qubit standard deviation $\sigma_A(1)$ contracts by $4.1\times\text{--}11.9\times$ ($N=5, M=40$: $\sigma_A(1): 0.0938 \to 0.0079$, while $\overline{\mathcal{A}}_1: 0.8892 \to 0.9904$ and $\mathcal{A}_{\min}(1): 0.7396 \to 0.9769$; Table~\ref{tab:v06_homog}). Thus $w_{\mathrm{sym}}$, $R_\delta^{\mathrm{pack}}$, and $\Xi_{\mathrm{buf}}$ are three distinct physical observables (Figure~\ref{fig:v06_fig3}, panel 6).
+  \item \textbf{Formal falsification of the $m^*$-rule and matched-$S$ $\delta$-scan (Figures~\ref{fig:v06_fig9}--\ref{fig:v06_fig10}):} The empirical rule of the homogenized regime ($m^* = \min\{m : \overline{\mathcal{A}}_{\mathrm{rec}}(m) \ge 1-\delta\}$, $R_{\mathrm{rule}} = \lfloor N/m^*\rfloor$) agrees on 4/4 branches at $\lambda=8$, and has the exact \texttt{IDENT} sufficient condition $\max\{\mathcal{A}(F): |F|=m^*-1\} < 1-\delta \le \min\{\mathcal{A}(F): |F|=m^*\}$ ($0/14$ errors). \textbf{As a general theorem, however, it is false:} across 200 random inhomogeneous quantum states it fails in $61.5\%$ of cases ($118/200$ underestimations up to $+2$, e.g.\ \texttt{Ref\_lam0}: $4>2$; and $5/200$ overestimations down to $-1$, e.g.\ the reproduced $N=4$, $g=(0.785,\, 0.785,\, 0.785,\, 0.43)$, $\tau=1.0$ pure-dephasing state: $\overline{\mathcal{A}}_1=0.917 \implies m^*=1, R_{\mathrm{rule}}=4$, yet $\mathcal{A}_{\min}(1)=0.666 \implies R_{\mathrm{pack}}=3 < 4$). On matched-entropy ($S_S = 1.000 \pm 0.005$) branches \texttt{F4} ($N=5, \tau=0.4533$) and \texttt{F5} ($N=7, \tau=0.4200$, $M=40$ seeds), spin-locking raises $\overline{\mathcal{A}}_1$ ($\Delta\mathcal{A}_1 = +0.0196$ and $+0.0145$), while the \texttt{F5} jump $\Delta R = -0.975$ is revealed by an exact DP $\delta \in [0.05,\, 0.20]$ scan to be a threshold artifact: $\Delta R = -1$ occurs in $\delta \in [0.09,\, 0.12]$ and $[0.17,\, 0.20]$, whereas $\Delta R = 0$ on $\delta \in [0.05,\, 0.08]$ and $[0.13,\, 0.16]$. On \texttt{F1}($\lambda=8$, $S_S=0.342$) and \texttt{F3}($S_S=0.866$), $R=0$ is entropically forced ($S_S < 0.9$). In pure global states, the full-environment Holevo identity $\chi_{\mathrm{ptr}}(S:E) = S(\rho_S)$ yields $\max|\mathcal{A}_{\mathrm{rec,ptr}}(S\mid E) - S_S| = 4.44\times 10^{-16}$ (\texttt{IDENT}) for balanced pointer distributions ($H_{\mathrm{ptr}}=1\,$bit, pure dephasing).
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Exchange-induced accessibility homogenization ($N=5, M=40, \tau_c=0.8$) and individual falsification branches.}
+  \label{tab:v06_homog}
+  \begin{tabular}{l c c c c c c c}
+    \toprule
+    \textbf{Branch / $\lambda_{EE}$} & $S_S$ & $\overline{\mathcal{A}}_1$ & $\sigma_A(1)$ & $\mathcal{A}_{\min}(1)$ & $R_\delta^{\mathrm{pack}}$ & $\lfloor N/m^*\rfloor$ & \textbf{Remark} \\
+    \midrule
+    Ensemble $\lambda=0.0$ ($M=40$) & $1.000$ & $0.8892$ & $0.0938$ & $0.7396$ & $4.00$ & $2.00$ & \texttt{suff=0\%} \\
+    Ensemble $\lambda=1.0$ ($M=40$) & $1.000$ & $0.9436$ & $0.0477$ & $0.8613$ & $4.35$ & $5.00$ & \texttt{suff=35\%} \\
+    Ensemble $\lambda=4.0$ ($M=40$) & $1.000$ & $0.9826$ & $0.0141$ & $0.9575$ & $4.90$ & $4.92$ & \texttt{suff=90\%} \\
+    Ensemble $\lambda=8.0$ ($M=40$) & $1.000$ & $0.9904$ & $0.0079$ & $0.9769$ & $4.95$ & $4.92$ & $11.9\times$ $\sigma$-collapse \\
+    \midrule
+    \texttt{F1\_lam0} ($w_{\mathrm{sym}}=0.085$) & $1.000$ & $0.8091$ & $0.3509$ & $0.1083$ & $4$ & $2$ & Dicke not necessary \\
+    \texttt{F1\_lam8} ($\bar{g}=0$) & $0.342$ & $0.0593$ & $0.0198$ & $0.0265$ & $0$ & $0$ & Entropically bound \\
+    \texttt{F4\_lam8} ($N=5, \tau=0.453$) & $0.997$ & $0.7148$ & $0.0425$ & $0.6616$ & $2$ & $2$ & Matched-$S$, $\Delta\mathcal{A}_1>0$ \\
+    \texttt{F5\_lam8} ($N=7, \tau=0.420$) & $0.998$ & $0.6609$ & $0.0211$ & $0.6308$ & $2$ & $2$ & $\Delta R=-1$ $\delta$-artifact \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig3_spinlock_scaling.png}
+  \caption{Phase 2b mechanism verification: Dicke weight ($w_{\mathrm{sym}}$), $\bar{g}$-homogenization convergence, $SU(2)$-breaking $H_{EE}^{\mathrm{aniso}}$ control, $N=5,6,7$ finite-size scaling, 40-seed statistics, and the non-collapsible 2D $(\Xi_{\mathrm{buf}}, \mathcal{J}_{\mathrm{arrow}})$ phase plane.}
+  \label{fig:v06_fig3}
+\end{figure}
+
+\subsection{Dyson Scaling, G1/G2/G3 Mixture, $N=5..8$ Crossover, and Large-$\lambda$ Decay}
+\begin{itemize}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{Dyson scaling (Figures~\ref{fig:v06_fig4}, \ref{fig:v06_fig5}, \ref{fig:v06_fig9}):} In $50\%$ ($N=5$) and $75\%$ ($N=6$) of seeds, $\Delta_{\mathrm{acc}} > \Delta_{\mathrm{all}}$. At fixed $\tau_c=0.8$ over $\lambda \in [8, 64]$, first-order Dyson relative error scales as $O(\lambda^{-1})$ ($\mathrm{slope}=-0.9271\pm 0.0303$, $R^2=0.99787$, \texttt{MOD}); deviations appear above $\lambda>64$ ($[8,256]$: $-0.7659$). Across $M=80$ seeds ($\lambda=6$), median $L_{\mathrm{exact}}/L_{\mathrm{Dyson}}^{(1)}$ is $0.9884$ ($6\Delta_{\mathrm{acc}}\ge 2$, $n=60$) and $0.9784$ ($6\Delta_{\mathrm{acc}}<2$, $n=20$).
+  \item \textbf{G1/G2/G3 decomposition and finite-window floor (Figures~\ref{fig:v06_fig6}--\ref{fig:v06_fig9}):} The per-seed median leakage exponent on $\lambda \in [5, 32]$ ($M=40, 80, 160$) is stable at $-2.010 / -2.013 / -2.014\;[-2.045,\,-1.992]$. Arithmetic-mean flattening to $-0.656$ on $[5, 32]$ is driven by the $3/40$ ($7.5\%$) $G_3$ realizations ($\Delta_{\mathrm{acc}} < 2|\bar{g}|/32$), contributing $94.2\%$ of total leakage at $\lambda=32$ (excluding $G_3$ restores $-2.195$, $R^2=0.9961$). Global $\mathrm{Spearman}(\Delta_{\mathrm{acc}}, \mathrm{slope})$ at $M=80$ is non-significant ($\rho=0.147, p=0.194$). On $M=200$ unseen ($N=5$) seeds, $\Gamma_{\mathrm{pert}}$ gives a preliminary diagnostic $\mathrm{ROC\_AUC}=0.9911$ ($n_{\mathrm{pos}}=4, n_{\mathrm{neg}}=196$, treated as a preliminary spectral signal alongside Phase~3~v2 due to the small positive count). Up to $\lambda \le 4096$, absolute $G_3$ leakage decays strongly ($N=5$: $0.1120 \to 2.47\times 10^{-5}$; $N=6$: $0.1260 \to 1.80\times 10^{-3}$), demonstrating that the $[5,32]$ floor is not a constant asymptotic physical barrier.
+  \item \textbf{$N=5..8$ finite-size crossover (Figures~\ref{fig:v06_fig7}--\ref{fig:v06_fig10}):} On a fine $\Delta\lambda=0.1$ grid ($M=40$/size, $g_8=0.93$), no statistically significant size-dependent crossover shift is detected across $N=5\text{--}8$ ($\Delta\lambda_{50} = +0.419 \pm 0.282$, 95\% CI $[-0.092,\,+1.023]$, $z=1.49$). On $\lambda \in [0, 32]$, the constrained $(1-p_{\mathrm{excl}})\,\mathrm{Hill}(\lambda)$ mixture ($P_{\max} \ge \hat{P}(32)$) outperforms $P_{\max}=1$ by 29--88 \texttt{AICc} points. In the $N=5$ and $N=6$ cohorts followed up to $\lambda \le 4096$ ($M=40$), all 40 realizations reached full packing redundancy by $\lambda=128$ and $\lambda=1024$, respectively ($\lambda>32$ was not evaluated for $N=7, 8$).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig4_spectral_crossover.png}
+  \caption{Phase 2c: $\Delta_{\mathrm{acc}}$ vs.\ $\Delta_{\mathrm{all}}$, $\Gamma_{\mathrm{pert}}$ vs.\ leakage ($\rho=0.88/0.83$), $[5,32]$ window audit (mean vs.\ median), and 40-seed crossover.}
+  \label{fig:v06_fig4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig5_rigorous_verification.png}
+  \caption{Phase 2d: First-order Dyson theory vs.\ exact leakage, per-seed vs.\ ensemble exponent, $N=5..8$ binomial Clopper--Pearson/Wilson CIs, and $SU(2)$ falsification.}
+  \label{fig:v06_fig5}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig6_resonance_decomp.png}
+  \caption{Phase 2e: G1/G2/G3 spectral decomposition ($M=40, 160$ for $N=5$; $M=40$ for $N=6$), fractional contribution $C_g(\lambda)$, and ablation (removing G3 shifts $-0.656 \to -2.195$).}
+  \label{fig:v06_fig6}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig7_referee_audit.png}
+  \caption{Phase 2f: Finite-window floor diagnostics, full $M=80$ Dyson strata, dense $\Delta\lambda=0.1$ $N=5..8$ crossover (\texttt{AICc}), and non-significant size shift ($z=1.49$).}
+  \label{fig:v06_fig7}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig8_closure_audit.png}
+  \caption{Phase 2g: Dyson 256-tail, matched-$S$ $M=40$ shifts, mixture decomposition, $\lambda \in [0,32]$ saturation, and complete $\overline{\mathcal{A}}_{\mathrm{rec}}(m)$ profiles.}
+  \label{fig:v06_fig8}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig9_final_audit.png}
+  \caption{Phase 2h: Dyson $[8,64]$ \texttt{MOD} gate vs.\ $>64$ breakdown, dispersion collapse ($4.1\times\text{--}10.4\times$), exact DP $\delta \in [0.05,\, 0.20]$ scan, $M=40/80/160$ stability, \texttt{unlocked@32} diagnostics, and constrained mixture fit.}
+  \label{fig:v06_fig9}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig10_phase2i_audit.png}
+  \caption{Phase 2i: $m^*$-rule falsification (200 states), $\sigma_A(1)/\mathcal{A}_{\min}(1)$ homogenization, preliminary out-of-sample G3 diagnostics ($n_{\mathrm{pos}}=4$), and $\lambda \in [8,4096]$ G3 decay ($N=5,6$: 40/40).}
+  \label{fig:v06_fig10}
+\end{figure}
+
+% =============================================================================
+% SECTION 6: OPTIONAL EFT EXTENSION — LAYER II PHI_T AND PTA (v0.5a)
+% =============================================================================
+\section{Optional Level-3 EFT Extension: Effective Metric Scalar Field ($\Phi_T$) and PTA Walls (v0.5a)}
+
+The Layer~II $\Phi_T$ field is an optional macroscopic EFT hypothesis attached to UITF (the microscopic bridge $\rho_G, \mathcal{A}, \mathcal{R} \to \Phi_T$ remains open). In the Einstein frame:
+\begin{equation}
+  S = \int d^4 x \sqrt{-g}\left[\frac{M_{\mathrm{Pl}}^2}{2}R - \frac{1}{2}g^{\mu\nu}\nabla_\mu\Phi_T\nabla_\nu\Phi_T - V(\Phi_T)\right] + S_{\mathrm{matter}}\!\left[\psi_m,\; g_{\mu\nu}^{\mathrm{eff}}\right]
+  \label{eq:phi_action}
+\end{equation}
+where $g_{\mu\nu}^{\mathrm{eff}} = A^2(\Phi_T) g_{\mu\nu} + B(\Phi_T)\nabla_\mu\Phi_T\nabla_\nu\Phi_T$, and the full conformal--disformal Euler--Lagrange equation of motion ($\mathcal{T}^{\mu\nu} \equiv \sqrt{g^{\mathrm{eff}}/g}\,T_{\mathrm{J}}^{\mu\nu}$) reads:
+\begin{equation}
+  \Box_g\Phi_T - V'(\Phi_T) + A A' g_{\mu\nu}\mathcal{T}^{\mu\nu} + \frac{1}{2}B'\mathcal{T}^{\mu\nu}\nabla_\mu\Phi_T\nabla_\nu\Phi_T - \nabla_\mu\!\big(B\mathcal{T}^{\mu\nu}\nabla_\nu\Phi_T\big) = 0
+  \label{eq:phi_eom}
+\end{equation}
+For pure conformal coupling ($B=0$), gauge-invariant conformal self-protection holds ($\mathrm{gauge\_diff} = 3.80\times 10^{-14}$, \texttt{IDENT}; $\Gamma_{\mathrm{conf}}(\zeta;\beta_g) = (3 + \beta_g^2\cos\zeta)/8$), whereas for non-conformal scalar-longitudinal (SL) leakage ($\epsilon_{\mathrm{SL}} \neq 0$), the finite-pulsar-distance autocorrelation scales as $\Gamma_{\mathrm{SL},aa}(x_L) \to \frac{3\pi}{8} x_L$ (closed-form $\mathrm{Si}/\mathrm{Ci}$ vs.\ 2D quadrature: $\mathrm{rel\_err} = 2.322\times 10^{-15}$, \texttt{VERIF}). The 67-pulsar synthetic PTA pipeline recovered all ORFs without bias (\texttt{GR HD: 1.07 sigma}, \texttt{ST: 0.66 sigma}, \texttt{Massive: 0.30 sigma}). External empirical walls are summarized in Table~\ref{tab:pta_bounds} and Figures~\ref{fig:v05a_orf}--\ref{fig:v05a_fmap}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05a_fig1_orf_pta_sim.png}
+  \caption{v0.5a ($\Phi_T$): Exact ORF curves, 67-pulsar synthetic PTA pipeline (\texttt{VERIF}), $\zeta=82^\circ$ time series, and finite-$x_L$ SL enhancement ($\sqrt{\Gamma_{\mathrm{SL},aa}}=87.1\times$ at $1\,$kpc, $10\,$nHz).}
+  \label{fig:v05a_orf}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05a_fig2_falsification_map.png}
+  \caption{v0.5a 2D empirical exclusion maps (\texttt{EMP}): NANOGrav 15yr SL sensitivity, PTA mass cutoff, Cassini PPN, PSR~J0337+1715, coherent PTA halo, and GW170817.}
+  \label{fig:v05a_fmap}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Empirical exclusion walls for Layer~II ($\Phi_T$) (v0.5a; all rows are category \texttt{EMP}).}
+  \label{tab:pta_bounds}
+  \begin{tabularx}{\textwidth}{lll>{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Observation} & \textbf{Quantity} & \textbf{Bound} & \textbf{Consequence} \\
+    \midrule
+    NG15 SL \cite{hu2025,chen2024} & $|\epsilon_{\mathrm{SL}}|$ & $\lesssim 0.011\text{--}0.031$ & Preliminary operating-point estimate ($87.1\times$ enhancement; definitive: full PTA likelihood). \\
+    PTA band \cite{agazie2023} & $m_\Phi$ & $> 2.48\times 10^{-22}\,$eV & Entire stochastic PTA band ($2\text{--}60\,$nHz) evanescent. \\
+    Cassini \cite{bertotti2003} / PSR \cite{voisin2020} & $|\alpha|$ & $\le 3.39\times 10^{-3}$ / $1.90\times 10^{-3}$ & For unscreened linear conformal coupling. \\
+    PTA halo \cite{smarra2023,smarra2024} & $|\alpha|$ ($f_{\mathrm{DM}}=1$) & $\le 1.51\times 10^{-7}$ & For a coherent galactic halo at $m_\Phi = 10^{-23}\,$eV. \\
+    GW170817 \cite{abbott2017} & $|c_T/c - 1|$ & $\le 3.0\times 10^{-15}$ & Disformal light-cone deviation tightly suppressed. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+% SECTION 7: OPTIONAL PHOTONIC EXTENSION — LAYERS V-VI OSI (v0.5b)
+% =============================================================================
+\section{Optional Level-3 Photonic Extension: Opto-Semantic Interface (v0.5b)}
+
+\texttt{uitf\_v05b\_core/sim.py} (\texttt{6/6 PASS}, QuTiP~5.3.1 cross-checked) verified the \emph{no-communication} identity to machine precision on a two-mode squeezed vacuum (TMSV, $S_{\mathrm{ent}}=1.771\,$bit; $\mathrm{TD}_U = 4.78\times 10^{-16}$, $\chi=0$, $\Delta_{\mathrm{QuTiP}}=1.45\times 10^{-15}$, \texttt{IDENT/VERIF}). On the lossy thermal bosonic channel \cite{giovannetti2014,merhav1994,caves1994}, the polychromatic Holevo KKT optimum is an exact shifted Planck envelope ($T_{\mathrm{eff}}=671.9\,$K for $M=32$; $672.6\,$K for $M=24$, error $1.67\times 10^{-16}$, \texttt{IDENT}), while phase-invariant direct photon counting (DD, Glauber--Lachs \cite{glauber1963,lachs1965}) peaks within a sharp thermal--quantum window ($u^* = hf/k_B T = 8.98;\, 12.12;\, 14.81$).
+
+In the $d=16, M=16$ polychromatic Monte Carlo simulation ($N_{\mathrm{test}}=10\,000$, Figures~\ref{fig:v05b_ch}--\ref{fig:v05b_sem}, Table~\ref{tab:v05b_perf}), all decoders stay strictly beneath the Gaussian Rate-Distortion ceiling \cite{shannon1948,cover2006} ($\max\Delta = -0.0067$ for JSCC at $E=2000\,k_B T$, $B=5000$ simultaneous 95\% bootstrap CI $[-0.0067,\,-0.0066]$, $P_{\mathrm{boot}}=0$), JSCC nearly doubles the reconstruction score ($0.838$ vs.\ $0.424$), DD-OSI remains invariant across the phase-diffusion crossover ($\sigma_\phi^* = 0.73\,$rad, $|\Delta F_{\mathrm{DD}}|=0.0004$), and block-rotated $SO(16)$ basis detuning follows $F_{\mathrm{sem}}(\vartheta) = F_0(2\cos\vartheta - 1)$, vanishing at $\vartheta=60^\circ$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05b_fig1_channel_physics.png}
+  \caption{v0.5b bosonic channel physics: capacity hierarchy, polychromatic KKT = Planck ($T_{\mathrm{eff}}=671.9\,$K), DD thermal--quantum window ($u^*=8.98\text{--}14.81$), and 2D receiver phase map.}
+  \label{fig:v05b_ch}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05b_fig2_osi_semantics.png}
+  \caption{v0.5b end-to-end OSI ($d=16, M=16, N_{\mathrm{test}}=10\,000$): Rate-Distortion ceiling ($\max\Delta=-0.0067$), phase transition ($\sigma_\phi^*=0.73\,$rad), MSE decomposition, and $SO(16)$ $60^\circ$ detuning.}
+  \label{fig:v05b_sem}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{v0.5b polychromatic OSI key operating points ($N_{\mathrm{test}}=10\,000$, $B=5000$ bootstrap CI).}
+  \label{tab:v05b_perf}
+  \begin{tabularx}{\textwidth}{lccc>{\raggedright\arraybackslash}Xc}
+    \toprule
+    \textbf{Operating point} & \textbf{Hol-RD} & \textbf{JSCC} & \textbf{DD / Naive} & \textbf{Result} & \textbf{Cat.} \\
+    \midrule
+    $E\approx 43.5\,k_B T, \sigma_\phi=0$ & 0.914 & 0.824 & 0.553 / 0.387 & JSCC $[0.823,\,0.826]$ $>2\times$ Naive; DD $>$ Naive. & \texttt{MOD} \\
+    $E=2000\,k_B T, \sigma_\phi=0$ & 0.9998 & 0.9931 & -- & $\max\Delta=-0.0067$, sim.\ 95\% CI $[-0.0067,\,-0.0066]$, $P_{\mathrm{boot}}=0$. & \texttt{VERIF} \\
+    $E=200\,k_B T, \sigma_\phi=2.5$ & 0.987 & 0.009 & 0.794 / -- & $\sigma_\phi^*=0.73\,$rad; $|\Delta F_{\mathrm{DD}}|=0.0004$. & \texttt{MOD} \\
+    $E=500\,k_B T, \vartheta=60^\circ$ & -- & $+0.004$ & -- & $F_{\mathrm{sem}}(\vartheta)=F_0(2\cos\vartheta-1)$ ($\Delta=0.0187$). & \texttt{IDENT} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+% SECTION 8: INTEGRATED ARCHITECTURE, LEDGER, AND REPRODUCTION GUIDE
+% =============================================================================
+\section{Integrated Six-Layer Architecture, Development Ledger, and Reproduction Guide}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{UITF v0.1--v1.0 development and verification ledger (v0.6.1 closed milestone: 39/39 gates PASS).}
+  \label{tab:roadmap}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l l >{\raggedright\arraybackslash}X c}
+    \toprule
+    Version & Target layer & Category & Key result / Open direction & Status \\
+    \midrule
+    v0.1--v0.2 & I--VI base & Theoretical & Six-layer architecture, operational $\mathcal{A}, R_\delta^{\mathrm{avg}}$, and IRK definitions. & \textbf{Done} \\
+    v0.3 & III (LIH/IRK) & \texttt{IDENT/MOD} & 4--8 qubit complementarity ($8.88\times 10^{-16}$), $H_{EE}$ erosion, $11.6\times$ trend. & \textbf{Done} \\
+    v0.4 & IV (IQDC) & \texttt{VERIF/MOD} & 6-qubit CPMG/SL, bath aging, 2:1 resonance, protocol-LIIH. & \textbf{Done} \\
+    v0.5a & II ($\Phi_T$, PTA) & \texttt{VERIF/EMP} & Conformal self-protection, 67-pulsar pipeline, 2D PTA/PPN/GW170817 walls. & \textbf{Done} \\
+    v0.5b & V--VI (OSI) & \texttt{IDENT/MOD} & No-comm, Gauss-GMI, Planck KKT, DD window, RD ceiling, $SO(16)$ detuning. & \textbf{Done} \\
+    v0.6.1 & I, III--IV core & \texttt{IDENT/VERIF/MOD} & Timeless Page--Wootters, slice-$H_{\mathrm{ptr}}$, $R_\delta^{\mathrm{pack}}$, sharp LIIH, Magnus/XY-4, homogenization, Dyson/G1--G3, $N=5..8$ crossover, zero-fit prospective validation (39/39 PASS). & \textbf{Done} \\
+    v1.0 & Archive / open & Planned & GitHub/Zenodo package, full PTA likelihood, photonic IRK, $\rho_G\to\Phi_T$ bridge. & Next \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Reproducibility Environment Matrix, Gate Scope, and Execution Order (v0.3--v0.6.1)}
+Syntactic compatibility of the UITF source code and Python-version requirements of third-party packages are distinct concerns; we therefore document two environments: (1) \textbf{Reference execution environment (macmini2023):} Python~3.15.2, \texttt{NumPy 2.5.5}, \texttt{SciPy 1.18.1}, \texttt{Matplotlib 3.11.2}, \texttt{QuTiP 5.3.1} (used to generate all final v0.3--v0.6.1 numbers and all 20 figures); (2) \textbf{Python~3.9 compatibility (macbookneo):} all UITF scripts are syntactically Python~3.9-compatible (\texttt{from \_\_future\_\_ import annotations}, classic \texttt{typing}) and run with Python~3.9-supported package versions (e.g.\ \texttt{NumPy 1.26.x}, \texttt{SciPy 1.13.x}, \texttt{Matplotlib 3.9.x}).
+
+The \textbf{39/39 release gates} reported on the title page aggregate exclusively the automated regression and analytical/numerical verification gates across the 10 gated v0.6.1 scripts (\texttt{core}: 6/6, \texttt{arrow\_sim}: 10/10, \texttt{spinlock\_study}: 4/4, \texttt{spectral\_crossover}: 2/2, \texttt{rigorous\_verification}: 3/3, \texttt{phase2e}: 3/3, \texttt{phase2f}: 3/3, \texttt{phase2h}: 3/3, \texttt{phase2i}: 2/2 with the reproduced $N=4$ counterexample, \texttt{phase3 v2}: 3/3); model-falsification findings (such as the 61.5\% $m^*$-rule failure rate or the $\lambda>64$ Dyson deviation) are reported as standalone scientific outcomes rather than regression PASS gates. Full execution order (also automated via \texttt{python run\_all\_v06.py}):
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.14em]
+  \item \texttt{python uitf\_v03\_core.py}, \texttt{uitf\_v03\_sim.py}, \texttt{uitf\_v03\_stress.py} (v0.3, Figures~\ref{fig:v03_profiles}--\ref{fig:v03_stress}).
+  \item \texttt{python uitf\_v04\_core.py}, \texttt{uitf\_v04\_sim.py}, \texttt{uitf\_v04\_falsification.py} (v0.4, Figures~\ref{fig:v04_buffer}--\ref{fig:v04_fals}).
+  \item \texttt{python uitf\_v05a\_core.py \&\& python uitf\_v05a\_pta\_bounds.py} (v0.5a, Figures~\ref{fig:v05a_orf}--\ref{fig:v05a_fmap}).
+  \item \texttt{python uitf\_v05b\_core.py \&\& python uitf\_v05b\_sim.py} (v0.5b, Figures~\ref{fig:v05b_ch}--\ref{fig:v05b_sem}).
+  \item \texttt{python uitf\_v06\_core.py \&\& python uitf\_v06\_arrow\_sim.py --outdir .} (v0.6.1 core + Janus/Magnus, 6/6 + 10/10 PASS, Figures~\ref{fig:v06_fig1}--\ref{fig:v06_fig2}).
+  \item \texttt{python uitf\_v06\_spinlock\_study.py --outdir .} and \texttt{uitf\_v06\_spectral\_crossover.py --outdir .} (Phase 2b--2c, Figures~\ref{fig:v06_fig3}--\ref{fig:v06_fig4}).
+  \item \texttt{python uitf\_v06\_rigorous\_verification.py --outdir .}\\
+        and \texttt{python uitf\_v06\_phase2e\_resonance\_decomp.py --outdir .} (Phase 2d--2e, Figures~\ref{fig:v06_fig5}--\ref{fig:v06_fig6}).
+  \item \texttt{python uitf\_v06\_phase2f\_referee\_fixes.py --outdir .}\\
+        and \texttt{python uitf\_v06\_phase2g\_closure.py --outdir .} (Phase 2f--2g, Figures~\ref{fig:v06_fig7}--\ref{fig:v06_fig8}).
+  \item \texttt{python uitf\_v06\_phase2h\_final\_audit.py --outdir .} and \texttt{uitf\_v06\_phase2i\_audit.py} (Phase 2h--2i, Figures~\ref{fig:v06_fig9}--\ref{fig:v06_fig10}).
+  \item \texttt{python uitf\_v06\_phase3\_predictive\_validation.py --outdir .} (Phase 3 v2 prospective validation, 3/3 PASS, Figure~\ref{fig:v06_fig11}).
+  \item Offline PDF compilation: \texttt{tectonic -C UITF\_v06.tex} (primary English) and \texttt{tectonic -C UITF\_v06\_hu.tex} (Hungarian companion).
+\end{enumerate}
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{page1983} D. N. Page and W. K. Wootters, Evolution without evolution: Dynamics described by stationary observables, Phys.\ Rev.\ D 27, 2885 (1983).
+\bibitem{peres1980} A. Peres, Measurement of time by quantum clocks, Am.\ J.\ Phys.\ 48, 552 (1980).
+\bibitem{zwolak2013} M. Zwolak and W. H. Zurek, Complementarity of quantum discord and classically accessible information, Sci.\ Rep.\ 3, 1729 (2013).
+\bibitem{agazie2023} G. Agazie et al.\ (NANOGrav Collaboration), The NANOGrav 15 yr Data Set: Evidence for a Gravitational-wave Background, ApJL 951, L8 (2023).
+\bibitem{chen2024} Z.-C. Chen, Y.-M. Wu, Y.-C. Bi, and Q.-G. Huang, Search for nontensorial gravitational-wave backgrounds in the NANOGrav 15-year data set, Phys.\ Rev.\ D 109, 084045 (2024).
+\bibitem{hu2025} Y. Hu, P.-P. Wang, Y.-J. Tan, and C.-G. Shao, Optimal statistic analysis for a stochastic gravitational-wave background with alternative polarizations in the NANOGrav 15-year dataset, Phys.\ Rev.\ D 111, 024042 (2025).
+\bibitem{porayko2014} N. K. Porayko and K. A. Postnov, Constraints on ultralight scalar dark matter with pulsar timing, Phys.\ Rev.\ D 90, 062008 (2014).
+\bibitem{smarra2023} C. Smarra et al.\ (EPTA Collaboration), Second Data Release from the European Pulsar Timing Array: Challenging the Ultralight Dark Matter Paradigm, Phys.\ Rev.\ Lett.\ 131, 171001 (2023).
+\bibitem{afzal2023} A. Afzal et al.\ (NANOGrav Collaboration), The NANOGrav 15 yr Data Set: Search for Signals from New Physics, ApJL 951, L11 (2023).
+\bibitem{smarra2024} C. Smarra et al., Constraints on conformal ultralight dark matter couplings from the European Pulsar Timing Array, Phys.\ Rev.\ D 110, 043033 (2024).
+\bibitem{bertotti2003} B. Bertotti, L. Iess, and P. Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425, 374 (2003).
+\bibitem{voisin2020} G. Voisin et al., An improved test of the strong equivalence principle with the pulsar in a triple star system, Astron.\ Astrophys.\ 638, A24 (2020).
+\bibitem{abbott2017} B. P. Abbott et al.\ (LIGO/Virgo, Fermi-GBM, INTEGRAL), Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A, ApJL 848, L13 (2017).
+\bibitem{giovannetti2014} V. Giovannetti, R. Garc\'ia-Patr\'on, N. J. Cerf, and A. S. Holevo, Ultimate classical communication rates of quantum optical channels, Nature Photonics 8, 796--800 (2014).
+\bibitem{merhav1994} N. Merhav, G. Kaplan, A. Lapidoth, and S. Shamai (Shitz), On information rates for mismatched decoders, IEEE Trans.\ Inf.\ Theory 40, 1953--1967 (1994).
+\bibitem{caves1994} C. M. Caves and P. D. Drummond, Quantum limits on bosonic communication rates, Rev.\ Mod.\ Phys.\ 66, 481--537 (1994).
+\bibitem{glauber1963} R. J. Glauber, Coherent and Incoherent States of the Radiation Field, Phys.\ Rev.\ 131, 2766 (1963).
+\bibitem{lachs1965} G. Lachs, Theoretical Aspects of Mixtures of Thermal and Coherent Radiation, Phys.\ Rev.\ 138, B1012 (1965).
+\bibitem{shannon1948} C. E. Shannon, A Mathematical Theory of Communication, Bell Syst.\ Tech.\ J.\ 27, 379 (1948).
+\bibitem{cover2006} T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley (2006).
+\bibitem{vass2026} K. Vass, Unified Information--Temporal Framework (UITF v0.1--v0.6.1), technical whitepaper series and companion codebase, \url{https://cvk.hu} (2026).
+\end{thebibliography}
+
+\end{document}

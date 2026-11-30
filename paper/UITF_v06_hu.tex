@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage{lmodern}
+\fi
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper, margin=2.3cm]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{uitfgreen}{HTML}{1B7A43}
+\definecolor{uitflight}{HTML}{F2F8F4}
+\definecolor{uitfgray}{HTML}{4A4A4A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=uitfgreen,
+  urlcolor=uitfgreen,
+  citecolor=uitfgreen,
+  pdftitle={Egységes Információs-Temporális Keretrendszer (UITF v0.6.1)},
+  pdfauthor={Vass Károly (Karesz) - cvk.hu}
+}
+
+\renewcommand{\contentsname}{Tartalomjegyzék}
+\renewcommand{\abstractname}{Összefoglaló}
+\renewcommand{\figurename}{Ábra}
+\renewcommand{\tablename}{Táblázat}
+\renewcommand{\refname}{Hivatkozások}
+
+\titleformat{\section}
+  {\Large\bfseries\color{uitfgreen}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{uitfgray}}
+  {\thesubsection}{0.7em}{}
+
+\newcommand{\uitfbox}[1]{%
+  \vspace{0.5em}\noindent%
+  \fcolorbox{uitfgreen}{uitflight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\vspace{0.25em}\small #1\vspace{0.25em}}%
+  }%
+  \vspace{0.6em}%
+}
+
+\captionsetup{font=small, labelfont={bf,color=uitfgreen}}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
+\begin{document}
+
+% =============================================================================
+% CÍMLAP / FEJLÉC
+% =============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{uitfgreen} Egységes Információs--Temporális Keretrendszer\\[0.25em] (UITF v0.6.1)\par}
+  \vspace{0.6em}
+  {\large\color{uitfgray} Teljes integrált specifikáció: Relációs Információs Időnyíl időtlen Page--Wootters alapon,\\
+  Egzakt Pakolási Redundancia, Éles LIIH-Horizont, Cserecsatolás-indukált Homogenizáció,\\
+  Zéró-illesztésű Prospektív Predikciós Verifikáció (v0.6.1), valamint az Effektív $\Phi_T$ (v0.5a) és OSI (v0.5b) Kiterjesztések\par}
+  \vspace{0.8em}
+  {\normalsize\bfseries Vass Károly (Karesz) --- \href{https://cvk.hu}{cvk.hu}\par}
+  {\small ORCID: \href{https://orcid.org/0009-0008-8060-6892}{0009-0008-8060-6892}\par}
+  \vspace{0.35em}
+  {\small\color{uitfgray} Verzió: 0.6.1 (Véglegesített, többszörösen auditált integrált kiadás --- 39/39 v0.6.1 kiadási regressziós és verifikációs kapu PASS) \quad|\quad 2026. november\par}
+\end{center}
+
+\vspace{0.3em}
+\hrule
+\vspace{0.5em}
+
+\begin{abstract}
+\noindent
+Jelen whitepaper az \emph{Egységes Információs--Temporális Keretrendszer} (UITF) integrált \textbf{v0.6.1-es} specifikációját rögzíti. A dokumentum központi operatív összefüggése a \textbf{Relációs Információs Időnyíl} időtlen Page--Wootters alapon, $\mathrm{Arrow}_{\mathrm{local}}(\tau_c; \Delta\tau) = [\mathcal{J}_{\mathrm{arrow}}(\tau_c+\Delta\tau) - \mathcal{J}_{\mathrm{arrow}}(\tau_c)]/\Delta\tau$, hatlépéses analitikus--numerikus verifikációs lánccal: (1) statikus Wheeler--DeWitt univerzum ($\|\hat{\mathcal{C}}_{\mathrm{WDW}}|\Psi\rangle\rangle\| = 9{,}35\times 10^{-15}$, véges Peres-óra foglalt energiaszint-számmal $d_{\mathrm{occ}}=(15, 26, 30)$ a nominális $d_C=(41, 161, 641)$-ből); (2) relációs állapot $\tau_c \in [-3, +3]$ mentén, ahol valós szimmetrikus $H$-ra $\mathcal{J}_{\mathrm{arrow}}(-\tau_c)=\mathcal{J}_{\mathrm{arrow}}(+\tau_c)$ egzakt azonosság, így a szimmetrikus lokális időnyíl antiszimmetrikus (két, a Janus-pontból ellentétes irányba mutató lokális nyíl); (3) közös pointer-bázisú Holevo-információ ($\chi_{\mathrm{ptr}}$), szeletből számolt pointer-entrópia ($H_{\mathrm{ptr}}=H(\Pi_Z(\rho_S))$) és egzakt ortogonális rekordmásolatokon (GHZ) éles LIIH-telítődés ($m_O=K-1$: $\mathrm{TD}\le 1{,}14\times 10^{-15}$ vs.\ $m_O=K$: $\mathrm{TD}=1{,}000000$); (4) egzakt bitmask-DP pakolási redundancia ($R_\delta^{\mathrm{pack}}$) vs.\ átlagolt $R_\delta^{\mathrm{rec,avg}}$ ($\tau_c=0{,}75$-nél $-1{,}000\;[-1{,}000;\,-1{,}000]$); (5) $\mathcal{J}_{\mathrm{arrow}}$ és 16-jegyes CPMG Magnus-skálázás ($N_p=16\to 32$: $\epsilon_{\mathrm{op}}=4{,}0022\times$, $\epsilon_F=16{,}0056\times$, véges szélességű CPMG és XY-4); valamint (6) \textbf{zéró-illesztésű prospektív predikciós verifikáció} a befagyasztott $6 \le \lambda \le 32$ tartományban.
+
+A környezeti dinamika fejezetében pontosítjuk, hogy tiszta dephasingben $F$ és $\Xi_{\mathrm{buf}}$ kétágú determinisztikus függvénye $(S_S, R_\delta^{\mathrm{pack}}, \mathrm{sgn}\,c)$-nek; a redundanciát a \textbf{kommutáló pointer-csatolási algebra} hozza létre ($w_{\mathrm{sym}}=0{,}0852$ mellett is $R_\delta^{\mathrm{pack}}=4, \mathcal{J}=0{,}6068$), míg az izotróp Heisenberg $H_{EE}$ \textbf{cserecsatolás-indukált hozzáférhetőségi homogenizációt} okoz ($\sigma_A(1)$ $4{,}1\times\text{--}11{,}9\times$-esére csökken, $\overline{\mathcal{A}}_1$ nő). Formálisan falszifikáljuk az $m^*$-szabályt mint általános tételt (200 véletlen kvantumállapoton $61{,}5\%$-ban hibázik, mind alul-, mind felülbecslő ellenpéldákkal; kizárólag az egzakt elégséges feltétel alatt pontos). A Wigner--Eckart $\Delta S=1$ kiválasztási szabályú elérhető rés ($\Delta_{\mathrm{acc}}$) és az időfüggő 1. rendű Dyson-elmélet ($\lambda\in[8,64]$: $\mathrm{slope}=-0{,}9271\pm 0{,}0303$, $R^2=0{,}99787$; $\lambda>64$ felett eltérés) magyarázza a G1/G2/G3 keveréket: a per-seed medián kitevő $-2{,}010 / -2{,}013 / -2{,}014$ ($M=40,80,160$), míg a $[5,32]$ véges ablakban látott számtani-átlag ellapulást a G3 ($\Delta_{\mathrm{acc}} < 2|\bar{g}|/32$) realizációk okozzák; $\lambda\le 4096$-ig a G3 abszolút szivárgása is lecseng ($N=5$: $0{,}112\to 2{,}47\times 10^{-5}$; $N=6$: $0{,}126\to 1{,}80\times 10^{-3}$), tehát nem állandó aszimptotikus padló. Az $N=5\text{--}8$ minták alapján nem mutatható ki statisztikailag szignifikáns méretfüggő crossover-eltolódás ($\Delta\lambda_{50}=+0{,}419\pm 0{,}282$, 95\% CI $[-0{,}092;\,1{,}023]$, $z=1{,}49$); a $\lambda\le 4096$-ig vizsgált $N=5$ és $N=6$ kohorszokban ($M=40$) mind a 40 realizáció elérte a teljes pakolást rendre $\lambda=128$, ill.\ $\lambda=1024$-nél. A befagyasztott, paraméter-mentes Dyson-prediktor $280$ független látatlan Hamilton-realizáción ($1240$ eset, $6\le\lambda\le 32$, $B=5000$ seed-klaszter bootstrap) $0{,}89\text{--}1{,}28\%$ medián leakage-hibát, $98{,}5\text{--}99{,}6\%$ egzakt egész $R_\delta^{\mathrm{pack}}$-pontosságot, a kiegyensúlyozott $N=6$ kohorszon ($194$ pos / $206$ neg) pedig $99{,}8\%$ bináris full-pack pontosságot ($100{,}0\%$ érzékenység, $99{,}5\%\;[98{,}5\%,\,100{,}0\%]$ specificitás) ér el. A v0.3--v0.4 játékmodellek és az opcionális 3. szintű kiterjesztések ($\Phi_T$ PTA-falak v0.5a; OSI zajmodell v0.5b) elkülönítve az architektúra részei.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\vspace{0.8em}
+\hrule
+\vspace{0.4em}
+
+% =============================================================================
+% 1. FEJEZET: BEVEZETÉS ÉS MÓDSZERTANI ALAPELVEK
+% =============================================================================
+\section{Bevezetés, módszertani alapelvek és verziótörténet (v0.1 $\to$ v0.6.1)}
+
+Az Egységes Információs--Temporális Keretrendszer (UITF) egy formálisan ellenőrizhető, falszifikálható információs--fizikai kutatási architektúra \cite{vass2026}. A v0.6.1 stratégiai döntése szerint a keretrendszer bizonyítható és prediktíven validált központi tengelye a \textbf{Relációs Információs Időnyíl Tétel} időtlen Page--Wootters alapon \cite{page1983,peres1980}; az effektív metrikus skalármező ($\Phi_T$, v0.5a) és az Opto-Szemantikai Interfész (OSI, v0.5b) különálló, empirikusan és információelméletileg korlátozott opcionális kiterjesztésként maradnak a rendszerben.
+
+\subsection{Három episztemológiai szint és négy verifikációs kategória}
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.15em]
+  \item \textbf{Fizikailag igazolt mechanizmusok:} Unitér evolúció, parciális nyom, von Neumann-entrópia, Holevo-információ, kvantum-diszkord, dinamikus lecsatolás (CPMG, XY-4, spin-locking), \emph{no-communication}, Giovannetti--Holevo bozonikus kapacitás, GMI mismatched decoding, Shannon--Kolmogorov Rate-Distortion, Page--Wootters relációs dinamika.
+  \item \textbf{Numerikusan vizsgált játékmodellek és prediktív verifikáció:} LIH, IRK ($\mathcal{A}_{\mathrm{ptr}}/\mathcal{A}_{\mathrm{opt}}$, $R_\delta^{\mathrm{pack}}/R_\delta^{\mathrm{avg}}$), lokális időnyíl (v0.3 + v0.6.1), nem-Markov IQDC (v0.4 + v0.6.1 Magnus), cserecsatolás-indukált homogenizáció, 1. rendű Dyson-elmélet és zéró-illesztésű prospektív validáció (v0.6.1).
+  \item \textbf{Saját hipotézisek (opcionális, korlátozva):} Effektív metrikus $\Phi_T$ skalármező (II.\ réteg, v0.5a), polikromatikus OSI (V--VI.\ réteg, v0.5b).
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{A minden teszt- és falszifikációs táblázatban alkalmazott négyosztatú bizonyítási taxonómia.}
+  \label{tab:verif_taxonomy}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Kód} & \textbf{Megnevezés} & \textbf{Módszertani jelentés és bizonyító erő} \\
+    \midrule
+    \texttt{AZON} & Analitikus azonosság & Egzakt matematikai összefüggés ellenőrzése (komplementaritás, Janus-konjugáció, LIIH horizont-élesség, $\Xi_{\mathrm{buf}}$ dephasing-degeneráció, \emph{no-communication}, KKT=Planck). \\
+    \texttt{VERIF} & Numerikus verifikáció & Implementáció kereszt-ellenőrzése, eigensolver-ellenőrzés vagy szintetikus pipeline (WDW \texttt{eigh}, Peres-óra, DP vs.\ brute-force, \texttt{expm} vs.\ \texttt{mesolve}, szintetikus PTA). \\
+    \texttt{MOD} & Modellvalidáció & A választott játékmodell viselkedésének és prediktív pontosságának vizsgálata (Broadcasting vs.\ Scrambling, CPMG Magnus, Dyson $[8,64]$, prospektív validáció). \\
+    \texttt{EMP} & Empirikus korlátozás & Külső mérési adatokból leképezett kizárás vagy érzékenységi becslés (NANOGrav 15yr, EPTA DR2, Cassini PPN, PSR~J0337+1715, GW170817). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\uitfbox{%
+  \textbf{Kötelező episztemológiai védőkorlátok:} (1) Az 1., 2. és 3. szint szigorú elválasztása; (2) Megfigyelő $\neq$ tudatosság, $\text{Szándék} = \text{lokális célállapot} + \text{szelekció} + \text{kontroll}$; (3) Összefonódás önmagában nulla bit klasszikus információt továbbít; (4) Ütközésmentes jelölések: $\mathcal{D}(S:F_O)$ kizárólag kvantum-diszkord, $\mathcal{L}_{\mathrm{diss}}$ disszipátor, $\mathcal{M}_{\mu\nu}$ metrikus csatolási funkcionál, $B(\Phi_T)$ diszformális együttható, $F_{\mathrm{sem}} \in (-\infty, 1]$ alulról nem korlátos $R^2$-típusú rekonstrukciós score.%
+}
+
+% =============================================================================
+% 2. FEJEZET: ONTOLÓGIAI ALAP ÉS OPERATÍV MATEMATIKAI MAG
+% =============================================================================
+\section{Ontológiai alap és egységesített operatív matematikai mag (v0.2--v0.6.1)}
+
+\subsection{Globális unitaritás, időtlen Page--Wootters Hilbert-tér és LIH}
+Zárt kvantumuniverzumban a globális von Neumann-entrópia $S_{\mathrm{global}} = 0$ állandó. Az időtlen Page--Wootters felépítésben (v0.6.1) a teljes Hilbert-tér egy belső óra-alrendszer ($\mathcal{H}_C$), a központi rendszer ($\mathcal{H}_S$) és $N$ különálló környezeti faktor ($\mathcal{H}_{E_k}$) tenzorszorzata:
+\begin{equation}
+  \mathcal{H}_{\mathrm{tot}} = \mathcal{H}_C \otimes \mathcal{H}_S \otimes \bigotimes_{k=1}^{N} \mathcal{H}_{E_k}, \qquad
+  \hat{\mathcal{C}}_{\mathrm{WDW}}|\Psi\rangle\rangle = (\hat{H}_C \otimes \mathbb{I}_{SE} + \mathbb{I}_C \otimes \hat{H}_{SE})|\Psi\rangle\rangle = 0
+  \label{eq:pw_wdw}
+\end{equation}
+Külső időparaméter nem szerepel ($\partial|\Psi\rangle\rangle / \partial t_{\mathrm{ext}} \equiv 0$); a relációs állapot a belső óra POVM-állapotaira való feltételezéssel adódik:
+\begin{equation}
+  |\psi(\tau_c)\rangle_{SE} = \frac{\langle \tau_c|_C |\Psi\rangle\rangle}{\sqrt{p(\tau_c)}}, \qquad \rho_S(\tau_c) = \operatorname{Tr}_E\big(|\psi(\tau_c)\rangle\langle\psi(\tau_c)|\big)
+  \label{eq:pw_cond}
+\end{equation}
+A \textbf{Lokális Információs Horizont Elve (LIH)} értelmében egy lokális megfigyelő ($O$) csak egy $m_O$ faktoros $F_O \subset E$ fragmenshez fér hozzá ($f_O = m_O / N \in (0, 1]$), miközben a globális korrelációk $I(S:E) = S(\rho_S) + S(\rho_E) - S(\rho_{SE})$ megmaradnak.
+
+\subsection{Pointer-bázisú vs.\ optimalizált Holevo-információ, négy hozzáférhetőség és komplementaritás}
+Rögzített rang-egy projektív mérésre ($\Pi_S \in \mathcal{P}_S$) a Holevo-információ $\chi_{\Pi_S}(S:F_O) = S(\rho_{F_O}) - \sum_i p_i S(\rho_{F_O\mid i})$, a mérési diszkord $\mathcal{D}_{\Pi_S}(S:F_O) = I(S:F_O) - \chi_{\Pi_S}(S:F_O) \ge 0$. A közös pointer-bázisú és a projektíven optimalizált mennyiség:
+\begin{equation}
+  \chi_{\mathrm{ptr}}(S:F_O) = \chi(S:F_O \mid \Pi_S^{\mathrm{ptr}}), \qquad
+  \chi_{\mathrm{opt}}(S:F_O) = \max_{\Pi_S \in \mathcal{P}_S} \chi_{\Pi_S}(S:F_O)
+  \label{eq:chi_pair}
+\end{equation}
+A szelet saját pointer-entrópiáját $H_{\mathrm{ptr}} = H(\Pi_S^{\mathrm{ptr}}(\rho_S))$ (v0.6.1-ben alapértelmezés szerint minden szeletből számítva; tiszta dephasingben $|+\rangle_S$-re egzaktul $1{,}000\,$bit, scramblingben általában $< 1{,}0\,$bit) használva a négy hozzáférhetőségi változó ($S(\rho_S)=0$ esetén zérus):
+\begin{equation}
+  \mathcal{A}_{\mathrm{ptr}} = \frac{\chi_{\mathrm{ptr}}}{S(\rho_S)}, \quad
+  \mathcal{A}_{\mathrm{opt}} = \frac{\chi_{\mathrm{opt}}}{S(\rho_S)}, \quad
+  \mathcal{A}_{\mathrm{rec,ptr}} = \frac{\chi_{\mathrm{ptr}}}{H_{\mathrm{ptr}}}, \quad
+  \mathcal{A}_{\mathrm{rec,opt}} = \frac{\chi_{\mathrm{opt}}}{H_{\mathrm{ptr}}}
+  \label{eq:four_acc}
+\end{equation}
+Mivel dephasing nem csökkenti a von Neumann-entrópiát ($H_{\mathrm{ptr}} \ge S(\rho_S)$), minden állapotra teljesül $\mathcal{A}_{\mathrm{rec,ptr}} \le \mathcal{A}_{\mathrm{ptr}} \le 1$ és $\mathcal{A}_{\mathrm{rec,opt}} \le 1$. Tiszta globális állapotban ($S_G=0$) az $F_O$-ra optimalizáló $\Pi^*_{F_O}$ mérésre egzaktul teljesül a Zwolak--Zurek komplementaritási azonosság \cite{zwolak2013}:
+\begin{equation}
+  \chi_{\Pi^*}(S:F_O) + \mathcal{D}_{\Pi^*}(S:\bar{F}_O) = S(\rho_S) \quad \Longrightarrow \quad \mathcal{A}_{\mathrm{opt}}(S\mid F_O) + \frac{\mathcal{D}_{\Pi^*}(S:E\setminus F_O)}{S(\rho_S)} = 1
+  \label{eq:complementarity}
+\end{equation}
+
+\subsection{Egzakt pakolási redundancia ($R_\delta^{\mathrm{pack}}$) és a két operatív rendparaméter}
+Az üres halmazt mindkét definíció zérusként kezeli ($\delta = 0{,}1$). Az átlagolt fragmens-redundanciák $R_\delta^{\mathrm{avg}} = N/\min\{m \mid \overline{\mathcal{A}}_{\mathrm{opt}}(m/N) \ge 1-\delta\}$ és $R_\delta^{\mathrm{rec,avg}} = N/\min\{m \mid \overline{\mathcal{A}}_{\mathrm{rec,ptr}}(m/N) \ge 1-\delta\}$. Az \textbf{egzakt diszjunkt pakolási redundancia} (v0.6.1 bitmask DP, minimális-maszk metszéssel, 300 véletlen maszkhalmazon brute-force ellen $0$ eltéréssel ellenőrizve):
+\begin{equation}
+  R_\delta^{\mathrm{pack}} = \max\Big\{K \;\Big|\; \exists\, F_1,\dots,F_K \subset E \text{ páronként diszjunkt},\; \forall a:\; \mathcal{A}_{\mathrm{rec,ptr}}(S\mid F_a) \ge 1-\delta\Big\}
+  \label{eq:r_pack}
+\end{equation}
+A két szingularitásmentes, ad-hoc súlyok nélküli v0.6 rendparaméter és a lokális időnyíl-potenciál:
+\begin{align}
+  \Xi_{\mathrm{buf}}(\tau_c) &\equiv \frac{F(\tau_c)}{1 + R_\delta^{\mathrm{pack}}(\tau_c)} \in [0, 1], \nonumber\\
+  \mathcal{J}_{\mathrm{arrow}}(\tau_c; m_O, \delta) &\equiv \overline{\mathcal{A}}_{\mathrm{rec,ptr}}(m_O; \tau_c)\cdot \frac{\max(0,\, R_\delta^{\mathrm{pack}}(\tau_c) - 1)}{N - 1} \in [0, 1]
+  \label{eq:order_params}
+\end{align}
+ahol $F(\tau_c) = \langle\psi_S(0)\mid \rho_S(\tau_c)\mid\psi_S(0)\rangle$. Az időnyíl-potenciál egy időmetszeten $(\chi_{\mathrm{ptr}}, H_{\mathrm{ptr}}, R_\delta^{\mathrm{pack}}, f_O, N)$ függvénye, maga a lokális időnyíl pedig két időmetszet közti explicit véges differenciaként definiált:
+\begin{equation}
+  \mathrm{Arrow}_{\mathrm{local}}(\tau_c; \Delta\tau) = \frac{\mathcal{J}_{\mathrm{arrow}}(\tau_c + \Delta\tau) - \mathcal{J}_{\mathrm{arrow}}(\tau_c)}{\Delta\tau}
+  \label{eq:arrow_diff}
+\end{equation}
+Valós, szimmetrikus $\hat{H}_{SE}$ esetén $\mathcal{J}_{\mathrm{arrow}}(-\tau_c)=\mathcal{J}_{\mathrm{arrow}}(+\tau_c)$, így a szimmetrikus differenciálással mért lokális időnyíl antiszimmetrikus: $\mathrm{Arrow}_{\mathrm{local}}(-\tau_c) = -\mathrm{Arrow}_{\mathrm{local}}(+\tau_c)$, vagyis a $\tau_c=0$ Janus-pontból két, ellentétes irányú lokális időnyíl indul ki (nem egyetlen univerzálisan kitüntetett globális jövőirány).
+
+\textbf{Analitikus védőkorlát a $\Xi_{\mathrm{buf}}$ kétágúságáról (AZON):} Tiszta dephasingben $\rho_S$ off-diagonálisa valós ($c = \frac{1}{2}\langle\psi_0|\hat{Z}_{\mathrm{all}}|\psi_0\rangle \in \mathbb{R}$, $\max|\mathrm{Im}\, c| = 5{,}00\times 10^{-16}$), ezért $S_S = h_2(\frac{1}{2} + |c|)$ kizárólag $|c|$-t rögzíti, míg $F_{|+\rangle} = \frac{1}{2} + c = \frac{1}{2} + \mathrm{sgn}(c)\,(h_2^{-1}(S_S) - \frac{1}{2})$ a kétágú függvény előjelétől ($\mathrm{sgn}\,c$) is függ ($\max|F - F(S_S, \mathrm{sgn}\,c)| = 6{,}93\times 10^{-14}$). Egyetlen ágon (pl.\ $c \ge 0$) $\Xi_{\mathrm{buf}}$ determinisztikus függvénye $(S_S, R_\delta^{\mathrm{pack}})$-nak; a teljes tartományon az előjel-bitet hordozza, független fázis-/bázisinformációt pedig nem-dephasing / scrambling / IQDC-CPMG összevetésben ad.
+
+% =============================================================================
+% 3. FEJEZET: ALAP JÁTÉKMODELLEK (UITF v0.3 ÉS v0.4 ÖSSZEFOGLALÁS)
+% =============================================================================
+\section{Alap zárt játékmodellek: LIH/IRK (v0.3) és Lokális IQDC-puffer (v0.4)}
+
+A v0.3--v0.4 fázisok külső $t$ időparaméterben, $|+\rangle_S \otimes |0\rangle^{\otimes N}$ kezdeti állapotból indulva vizsgálták a tiszta defázisoló spin-csillag ($H_{\mathrm{broad}} = \sigma_z^{(S)}\otimes \sum_{k=1}^N g_k \sigma_x^{(E_k)}$), a kaotikus scrambling ($H_{\mathrm{scr}}$) és a hibrid ($H(\lambda) = H_{\mathrm{broad}} + \lambda H_{EE}$, ahol $[H_{EE}, \mathcal{O}_S] = 0$) modelleket.
+
+\subsection{v0.3 eredmények (4--8 qubit, projektíven optimalizált metrikák)}
+A \texttt{uitf\_v03\_core/sim/stress.py} futások (\ref{fig:v03_profiles}--\ref{fig:v03_stress}. ábra, \ref{tab:v03_summary}. táblázat) igazolták a komplementaritási azonosságot ($\max|\Delta\mathcal{A}_{\mathrm{opt}}|=8{,}88\times 10^{-16}$, \texttt{AZON}), a dekoherencia és rekordképződés szétválását (scramblingben $\langle S_S\rangle = 0{,}861$, mégis $\langle R_\delta^{\mathrm{avg}}\rangle = 1{,}22$ és $\langle \overline{\mathcal{A}}_{\mathrm{opt}}(0{,}2)\rangle = 0{,}099$), a $H_{EE}$-okozta késői rekord-eróziót ($\lambda = 0{,}2\to 1{,}5$: késői $\langle\overline{\mathcal{A}}_{\mathrm{opt}}(0{,}2)\rangle = 0{,}569 \to 0{,}131$), valamint 8 qubitnél a $11{,}6\times$-os szeparációt ($0{,}522$ vs.\ $0{,}045$, \texttt{MOD}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v03_fig1_profiles.png}
+  \caption{v0.3 horizont-profilok ($N=5$, $\delta=0{,}1$): homogén Broadcasting plató vs.\ globális Scrambling S-görbe és $\mathcal{A}_{\mathrm{opt}}(S\mid F_O)$ összevetés.}
+  \label{fig:v03_profiles}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v03_fig2_dynamics.png}
+  \caption{v0.3 időfejlődés 6 qubiten ($t\in[0,2\pi]$): $S(\rho_S)$, $R_\delta^{\mathrm{avg}}(t)$ és minimális horizontú $\overline{\mathcal{A}}_{\mathrm{opt}}(0{,}2)$.}
+  \label{fig:v03_dynamics}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v03_fig3_stress.png}
+  \caption{v0.3 stressztesztek: $H_{EE}$ rekord-erózió ($N=5$) és véges méretű skálázási trend ($N=3\dots 7$, 4--8 qubit).}
+  \label{fig:v03_stress}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{v0.3 alapmetrikák (6 qubit, $t\ge 0{,}5$) és 4--8 qubites véges $N$-trend ($11{,}6\times$ szeparáció $N=7$-nél).}
+  \label{tab:v03_summary}
+  \begin{tabular}{l c c c c c}
+    \toprule
+    \textbf{Rezsim / Méret} & $\max S_G$ & $\langle S_S \rangle$ & $\max R_\delta^{\mathrm{avg}}$ & $\langle R_\delta^{\mathrm{avg}} \rangle$ & $\langle \overline{\mathcal{A}}_{\mathrm{opt}}(m_O\!=\!1) \rangle$ \\
+    \midrule
+    Homogén Broadcasting ($N=5$) & $0{,}0$ & $0{,}786$ & $5{,}00$ & $2{,}39$ & $0{,}613$ \\
+    Inhomogén Broadcasting ($N=5$) & $0{,}0$ & $0{,}996$ & $2{,}50$ & $1{,}75$ & $0{,}583$ \\
+    Globális Scrambling ($N=5$) & $0{,}0$ & $0{,}861$ & $1{,}25$ & $1{,}22$ & $0{,}099$ \\
+    Inhomogén vs.\ Scrambling ($N=7$, 8q) & $0{,}0$ & -- & $3{,}50$ / $1{,}17$ & $2{,}15$ / $1{,}17$ & $0{,}522$ / $0{,}045$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{v0.4 eredmények (6 qubites lokális IQDC pufferelés, bath aging és fázishatár)}
+A \texttt{uitf\_v04\_core/sim/falsification.py} vizsgálatok (\ref{fig:v04_buffer}--\ref{fig:v04_fals}. ábra, \ref{tab:v04_summary}. táblázat) szigorúan lokális kontrolloperátorokkal ($\max\|[\mathcal{C}, \mathcal{O}_E]\| = 0{,}0$, \texttt{expm} vs.\ \texttt{mesolve} $4{,}44\times 10^{-16}$) igazolták, hogy kölcsönható nem-Markov fürdőben ($\lambda=0{,}2$, $T_{\mathrm{buf}}=2{,}0$) mind a folytonos spin-locking ($\Omega=20$: $\min F = 0{,}9880$, $\max\overline{\mathcal{A}}_{\mathrm{rec},1}=0{,}024$), mind a szimmetrikus CPMG ($N_p=16$, $|+\rangle$ és 3-tengelyes $|\psi_{\mathrm{arb}}\rangle$ állapoton is: $1-F < 5\times 10^{-5}$, $S_S < 5\times 10^{-4}\,$bit, $R_\delta^{\mathrm{rec,avg}}=0$) puffereli $S$-t. Elengedés után ($t>2{,}0$) megjelenik a \textbf{fürdő-öregedés (bath aging)}: $\lambda=0{,}2$-nél az előkeveredett fürdő csökkenti a késleltetett rekordcsúcsot ($R_{\mathrm{rec}}=1{,}67$ vs.\ $\lambda=0$: $5{,}00$). A 2D fázistérkép éles 2:1-es rezonancia-völgyet ($\lambda_{\mathrm{res}} \propto N_p$) és Anderson--Weiss \emph{motional narrowing}-ot mutat; a késői IQDC ($t_{\mathrm{on}}=0{,}8$) és a Hahn-echo ($\lambda \ge 0{,}4$: $F \le 0{,}451$, $S_S \ge 0{,}961$) nem állítja vissza a már kialakult rekordot.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v04_fig1_buffer.png}
+  \caption{v0.4 IQDC pufferelés ($[0,2{,}0]$) és szabad elengedés ($t>2{,}0$, $N=5, \lambda=0{,}2$): $S(\rho_S)$, $F(t)$, $\overline{\mathcal{A}}_{\mathrm{rec,opt}}(0{,}2)$ és $R_\delta^{\mathrm{rec,avg}}(t)$ (fürdő-öregedés összevetése $\lambda=0$-val).}
+  \label{fig:v04_buffer}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v04_fig2_falsification.png}
+  \caption{v0.4 falszifikáció: 2D puffer-hűség fázistérképek ($\lambda_{\mathrm{res}}\propto N_p, \Omega$ és \emph{motional narrowing}), késői IQDC és ellenséges Hahn-echo ($\lambda\ge 0{,}4$ kudarc).}
+  \label{fig:v04_fals}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{v0.4 IQDC pufferelési, rezonancia- és protokoll-LIIH tesztek összefoglalása ($N=5, T_{\mathrm{buf}}=2{,}0$).}
+  \label{tab:v04_summary}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X c}
+    \toprule
+    \textbf{Teszt / Protokoll} & \textbf{Mért numerikus eredmény} & \textbf{Kat.} \\
+    \midrule
+    Lokalitás és \texttt{expm} vs.\ \texttt{me} & $\max\|[\mathcal{C},\mathcal{O}_E]\|=0{,}0$, $\max S_G=0{,}0$, $1-|\langle\mathrm{expm}|\mathrm{me}\rangle|=4{,}44\times 10^{-16}$ & \texttt{AZON/VERIF} \\
+    Aktív puffer ($\lambda=0{,}2$) & CPMG $N_p=16$ ($|+\rangle, |\psi_{\mathrm{arb}}\rangle$): $1-F<5\times 10^{-5}, R_{\mathrm{rec}}=0$; SL $\Omega=20$: $F\ge 0{,}9880$ & \texttt{MOD} \\
+    Fürdő-öregedés ($t>2{,}0$) & $\lambda=0{,}2$: $\max\overline{\mathcal{A}}_{\mathrm{rec},1}=0{,}513, R_{\mathrm{rec}}=1{,}67$ vs.\ $\lambda=0{,}0$: $0{,}901, R_{\mathrm{rec}}=5{,}00$ & \texttt{MOD} \\
+    2:1 rezonancia és LIIH & $N_p=2,4,8,16 \implies \lambda_{\mathrm{res}}=1,2,4,8$; Hahn-echo $\lambda\ge 0{,}4$: $F\le 0{,}451, S_S\ge 0{,}961$ & \texttt{MOD} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+% 4. FEJEZET: FŐ TÉTEL — RELÁCIÓS INFORMÁCIÓS IDŐNYÍL (UITF v0.6.1)
+% =============================================================================
+\section{A központi tétel: Relációs Információs Időnyíl időtlen Page--Wootters alapon (UITF v0.6.1)}
+
+A v0.6.1 fázis a keretrendszer központi operatív összefüggését --- a \eqref{eq:order_params}--\eqref{eq:arrow_diff} relációs időnyíl-potenciált és véges differenciáját --- hatlépéses analitikus--numerikus verifikációs láncon építi fel (egzakt azonosságokat, numerikus verifikációkat és modellvalidációkat összekapcsolva; \texttt{uitf\_v06\_core.py}, \texttt{uitf\_v06\_arrow\_sim.py}, \texttt{uitf\_v06\_phase3\_predictive\_validation.py}):
+\begin{equation}
+  \mathrm{Arrow}_{\mathrm{local}}(\tau_c; \Delta\tau) = \frac{\mathcal{J}_{\mathrm{arrow}}(\tau_c + \Delta\tau) - \mathcal{J}_{\mathrm{arrow}}(\tau_c)}{\Delta\tau}, \qquad
+  \mathcal{J}_{\mathrm{arrow}}(\tau_c) = \frac{\overline{\chi}_{\mathrm{ptr}}(f_O; \tau_c)}{H_{\mathrm{ptr}}(\tau_c)}\cdot \frac{\max(0,\, R_\delta^{\mathrm{pack}}(\tau_c) - 1)}{N - 1}
+  \label{eq:main_theorem}
+\end{equation}
+
+\subsection{1--4. lépés: Statikus PW-univerzum, Janus-azonosság, éles LIIH és egzakt pakolás}
+A \texttt{uitf\_v06\_core.py} (v0.6.1) 6/6 verifikációs kapuját a \ref{tab:v06_core_gates}. táblázat rögzíti ($0{,}47\,$s, \texttt{INHOM\_COUPLINGS} 8 elemre kiterjesztve $g_8 = 0{,}93$-mal és \texttt{n\_env > 8} elleni \texttt{ValueError} őrszemmel, szeletből számolt \texttt{h\_ptr = None} alapértelmezéssel):
+\begin{itemize}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{Statikus WDW és véges Peres-óra (T1, T5, VERIF):} Az \texttt{eigh}-alapú WDW-maradék $9{,}35\times 10^{-15}$, a relációs állapot hibája $1{,}11\times 10^{-14}$. A véges $d_C$-dimenziós Salecker--Wigner--Peres óra \cite{peres1980} ($\Delta\tau=0{,}25$) infidelitása monoton csökken ($d_C=41, 161, 641$: $3{,}31\times 10^{-2};\, 1{,}12\times 10^{-3};\, 1{,}15\times 10^{-4}$), a WDW-kvantálási maradék pedig egzaktul egyezik a teljes tenzortér-reziduummal ($1{,}15\times 10^{-2}$). \textbf{Kritikus diagnosztika:} a $d_C=(41, 161, 641)$ nominális dimenziókhoz tartozó egyedi, ténylegesen foglalt óraenergiaszintek száma $d_{\mathrm{occ}} \equiv |\{k_\alpha : |c_\alpha| > 10^{-12}\}| = (15, 26, 30)$ ($d_{\mathrm{occ}}/d_C = 0{,}37;\, 0{,}16;\, 0{,}05$; a kód exportkulcsa \texttt{d\_eff}, megkülönböztetve a részvételi rangtól), spektrális clipping nélkül ($\max|E_\alpha| = 5{,}31 < 11{,}42$; \texttt{allow\_clipping=False} őrszemmel).
+  \item \textbf{Janus-konjugációs azonosság (T2, AZON):} Valós szimmetrikus $\hat{H}_{SE}$ és valós $|\psi_0\rangle$ mellett $|\psi(-\tau_c)\rangle = |\psi(+\tau_c)\rangle^*$ egzakt azonosság; mivel minden entrópia-, fidelity- és Holevo-metrika komplex konjugálás-invariáns, $\max|\Delta(\pm 0{,}65)| = 0{,}00$ automatikusan teljesül (scramblingre is).
+  \item \textbf{Szelet-szintű $H_{\mathrm{ptr}}$ és éles LIIH horizont-telítődés (T3, T4, AZON):} Scrambling állapotban ($t=1$) a valódi pointer-entrópia $H_{\mathrm{ptr}} = 0{,}5534 < 1{,}0$, amely kiküszöböli a fix $1{,}0$-s alulnormalizálást. A \texttt{T4} kapu igazolja a \textbf{LIIH horizont-korlát élességét}: $R_\delta^{\mathrm{pack}} = K = 5$ GHZ-rekordnál minden $m_O = K - 1 = 4$ horizontra ($S+E_{1..4}$ és $S+E_{2..5}$) a $|+\rangle$ és $|-\rangle$ állapotok nyom-távolsága $\mathrm{TD} = (1{,}14\times 10^{-15};\, 9{,}44\times 10^{-16})$ (megkülönböztethetetlen), míg $m_O = K = 5$ horizontnál $\mathrm{TD} = 1{,}000000$ (teljes megkülönböztethetőség). \emph{Érvényességi pontosítás:} ez az egzakt zérus nyom-távolságú élesség tökéletesen ortogonális ($\delta=0$) rekordmásolatokra (GHZ) vonatkozik; közelítő $\delta=0{,}1$ rekordok ($R_\delta^{\mathrm{pack}}=K$) esetén a $K-1$ fragmenses megkülönböztethetetlenség $\delta$-függő hibakorláttal teljesül.
+  \item \textbf{16-jegyes CPMG Magnus-skálázás (T6, VERIF/MOD):} $\lambda=0{,}2, T_{\mathrm{buf}}=2{,}0$ mellett $N_p=16 \implies \epsilon_F = 1{,}35\times 10^{-6}$, $S_S = 2{,}83\times 10^{-5}\,$bit, $\epsilon_{\mathrm{op}} = 1{,}93\times 10^{-3}$; az $N_p = 16 \to 32$ arányok $\epsilon_{\mathrm{op}} = 4{,}0022\times$ ($O(\tau^2)$) és $\epsilon_F = 16{,}0056\times$ ($O(\tau^4)$).
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{A \texttt{uitf\_v06\_core.py} (v0.6.1) 6-kapus verifikációs suite eredményei (0,47\,s, 6/6 PASS).}
+  \label{tab:v06_core_gates}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X c}
+    \toprule
+    \textbf{Kapu} & \textbf{Ellenőrzött tétel} & \textbf{Mért numerikus eredmény} & \textbf{Kat.} \\
+    \midrule
+    T1 & WDW \texttt{eigh} és PW evolúció & $\|\hat{\mathcal{C}}_{\mathrm{WDW}}|\Psi\rangle\rangle\|=9{,}35\times 10^{-15}$, $\|\psi_{\mathrm{PW}}-\psi_{\mathrm{expm}}\|=1{,}11\times 10^{-14}$ & \texttt{VERIF} \\
+    T2 & Janus-konjugáció (valós $H$) & $\max|\Delta(\pm 0{,}65)|=0{,}00$, $R_{\mathrm{pack}}=(4,4)$, $\mathcal{J}=0{,}667$ & \texttt{AZON} \\
+    T3 & $\chi_{\mathrm{ptr}}\le\chi_{\mathrm{opt}}$, szelet $H_{\mathrm{ptr}}$, DP & GHZ $R=5$; Scr($t=1$) $H_{\mathrm{ptr}}=0{,}5534$, $R=0$, $\max(\mathrm{opt}-\mathrm{ptr})=0{,}033$; szint.\ $R=3$ & \texttt{AZON/VERIF} \\
+    T4 & Éles LIIH horizont-korlát & $m_O=K-1$: $\mathrm{TD}=(1{,}14\times 10^{-15};\,9{,}44\times 10^{-16})$ vs.\ $m_O=K$: $\mathrm{TD}=1{,}000000$ & \texttt{AZON} \\
+    T5 & Véges Peres-óra + $d_{\mathrm{occ}}$ & $\mathrm{infid}=(3{,}31\times 10^{-2};\,1{,}12\times 10^{-3};\,1{,}15\times 10^{-4})$, $d_{\mathrm{occ}}=(15, 26, 30)$, no clip & \texttt{VERIF} \\
+    T6 & 16-jegyes CPMG Magnus & $N_p=16$: $\epsilon_F=1{,}35\times 10^{-6}, \epsilon_{\mathrm{op}}=1{,}93\times 10^{-3}$; $16\to 32$: $4{,}0022\times / 16{,}0056\times$ & \texttt{VERIF/MOD} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{5. lépés: Szimmetrikus Janus-nyíl, multi-seed robusztusság, fázistérkép és véges impulzusok}
+A \texttt{uitf\_v06\_arrow\_sim.py} (\texttt{h\_ptr=None}, \texttt{10/10} A5 regressziós kapu PASS, $15{,}58\,$s) négy szimmetrikus relációs pályát ($\tau_c \in [-3, +3]$, WDW maradék $\le 1{,}52\times 10^{-14}$), 12 független seedes $H_{EE}$ és $H_{\mathrm{scr}}$ ensemble-t ($B=5000$ bootstrap CI), 2D $(\lambda_{EE}\in[0,6]\times \tau_c\in[-3,3])$ fázistérképet, véges Peres-óra konvergenciát ($d_C = 21\dots 1281$), valamint véges impulzusszélességű (5\% duty) CPMG és standard XY-4 (X--Y--X--Y) szimulációkat futtatott (\ref{fig:v06_fig1}--\ref{fig:v06_fig2}. ábra).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig1_janus_arrow.png}
+  \caption{UITF v0.6.1 relációs Janus-nyíl ($\tau_c \in [-3, +3]$) négy rezsimben (Homogén, Inhomogén+$H_{EE}$, Scrambling valós szelet-$H_{\mathrm{ptr}}$-rel, óra-szinkron IQDC/CPMG) és 12-seedes ensemble-robusztusság ($B=5000$ 95\% bootstrap CI). Scramblingnél $R_\delta^{\mathrm{pack}}\le 1$, így $\mathcal{J}_{\mathrm{arrow}} \equiv 0$; az $H_{EE}$ IRK-csúcson ($\tau_c = \pm 0{,}75$) $R_\delta^{\mathrm{pack}} - R_\delta^{\mathrm{rec,avg}} = -1{,}000\;[-1{,}000;\,-1{,}000]$.}
+  \label{fig:v06_fig1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig2_phase_magnus.png}
+  \caption{2D $(\lambda_{EE}\in[0,6]\times\tau_c)$ $\mathcal{J}_{\mathrm{arrow}}$ és $\Xi_{\mathrm{buf}}$ fázistérképek ($\mathcal{J}>0$ aktív gerinccel: $\Xi_{\mathrm{buf}}\in[0{,}0831;\,0{,}1885]$), CPMG Magnus-meredekségek ($\epsilon_{\mathrm{op}}: -2{,}0050$, $\epsilon_F: -4{,}0058$), véges Peres-óra konvergencia ($d_C\le 1281$), valamint 5\% duty véges szélességű CPMG és XY-4 érzékenység.}
+  \label{fig:v06_fig2}
+\end{figure}
+
+Az A2 több-seedes vizsgálatban ($\tau_{\mathrm{opt}} = 1{,}5$, szelet-szintű $H_{\mathrm{ptr}}$) a projektív optimalizálás nyeresége $H_{EE}$-ben kicsi ($\Delta\mathcal{A} = 0{,}0050\;[0{,}0021;\,0{,}0091]$, pointer $\mathcal{A}_{\mathrm{rec,ptr}}=0{,}4485$), scramblingben lényegesen nagyobb ($\Delta\mathcal{A} = 0{,}0476\;[0{,}0354;\,0{,}0598]$, pointer $0{,}0711 \to 0{,}1187$). A $R_\delta^{\mathrm{pack}}$ és $R_\delta^{\mathrm{rec,avg}}$ eltérését az előjeles időátlag ($-0{,}027\;[-0{,}082;\,+0{,}029]$) elmosná, de az abszolút időátlag ($|R_{\mathrm{pack}} - R_{\mathrm{avg}}| = 0{,}4111\;[0{,}3906;\,0{,}4317]$) és a $\tau_c = 0{,}75$-ös IRK-csúcs ($-1{,}000\;[-1{,}000;\,-1{,}000]$) kőkeményen bizonyítja a két metrika strukturális különbségét. A véges szélességű CPMG-ben ($5\%$ duty) az impulzus alatti nem-kommutáló hiba miatt $\epsilon_{\mathrm{op}}$ beragad $0{,}05\text{--}0{,}25$ közé, míg az XY-4 $1\%$ duty-nál $\epsilon_{\mathrm{op}} = 1{,}28\times 10^{-2}$ értéket tart.
+
+\subsection{6. lépés: Független, zéró-illesztésű prospektív predikciós verifikáció (Phase 3 v2)}
+A bizonyítási lánc záró mérföldköve a \textbf{vak, utólagos görbeillesztéstől mentes prediktív verifikáció} (\texttt{uitf\_v06\_phase3\_predictive\_validation.py}, \texttt{3/3} P0 kapu PASS, $7{,}66\,$s). Minden segédparaméter (\texttt{FROZEN\_PARAMETERS}: \texttt{n\_free\_fitted\_params = 0}, $\delta=0{,}1$, $2|\bar{g}|/\lambda$ és $2|\bar{g}|/32$ analitikus Dyson-határok a Phase 2e-ből) az új kohorszok megtekintése előtt be lett fagyasztva. Az 1. fázisban a prediktor \textbf{kizárólag a statikus $H_E$ és $\delta\hat{B}_E$ operátorokból} (mindenféle csatolt $H_{SE}(\lambda)$ időfejlődés nélkül!) kiszámítja a szimultán $(H_E, \hat{S}_x)$ sajátbázist és a renormalizált 1. rendű időfüggő Dyson-állapotot $|\psi_{\mathrm{Dyson}}^{(1)}(\lambda, \tau_c)\rangle$ ($\lambda=16$-nál $27{,}3\times$ jobb állapothűség a 0-ad rendű Dicke-közelítésnél: $8{,}56\times 10^{-3} \to 3{,}13\times 10^{-4}$), majd ebből előre megjósolja a $L_{\mathrm{pred}}$ szivárgást, $\overline{\mathcal{A}}_1^{\mathrm{pred}}$-et, $\sigma_A^{\mathrm{pred}}(1)$-et, $R_\delta^{\mathrm{pack,pred}}$-et és $\mathcal{J}_{\mathrm{arrow}}^{\mathrm{pred}}$-et. Csak ezután fut le az egzakt csatolt Page--Wootters evolúció.
+
+A befagyasztott, átfedésmentes érvényességi tartományban ($6 \le \lambda \le 32$, mivel $\lambda > 32$-nél a $G_1$ és $G_3$ határok átfednének) \textbf{három független, látatlan kohorszon} (\texttt{280} független Hamilton-realizáció, \texttt{1240} teszteset) vizsgáltuk a pontosságot, \textbf{Hamilton-seed szerint csoportosított klaszter-bootstrap ($B=5000$)} konfidenciaintervallumokkal ÉS szigorúan független, 1-szelet/seed Clopper--Pearson kontrollal (\ref{tab:v06_phase3}. táblázat, \ref{fig:v06_fig11}. ábra).
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.0pt}
+  \caption{Zéró-illesztésű prospektív predikciós validáció (Phase 3 v2, \texttt{MOD}, $B=5000$ seed-klaszter 95\% CI és független 1-szelet/seed Clopper--Pearson kontroll; \texttt{n\_free\_fitted\_params = 0}).}
+  \label{tab:v06_phase3}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Kohorsz (seed/eset)} & \textbf{Leak med.} & \textbf{$R_\delta^{\mathrm{pack}}$ egz.} & \textbf{$\mathcal{J}$ $R^2$} & \textbf{Sens / Spec} & \textbf{1-szelet/seed (CP 95\%)} \\
+    \midrule
+    A: $N=5$, új $H_{EE}$ (120/720) & $1{,}15\%$ $[0{,}91;1{,}42]$ & $99{,}6\%$ $[99{,}0;100]$ & $0{,}979$ $[0{,}95;1{,}00]$ & $99{,}8\%$ / $99{,}1\%$ $[96{,}9;100]$ & $(12;0{,}65)$: $119/120$ $[95{,}4;100]$, Spec $[86{,}3;100]$ \\
+    B: $N=5$, új $g_k, H_{EE}$ (60/120) & $0{,}89\%$ $[0{,}68;1{,}45]$ & $99{,}2\%$ $[97{,}5;100]$ & $0{,}982$ $[0{,}91;1{,}00]$ & $100\%$ / $94{,}7\%$ $[81{,}2;100]$ & $(8;0{,}75)$: $59/60$ $[91{,}1;100]$, leak $1{,}13\%$ \\
+    C: $N=6$ kiegyens. (100/400) & $1{,}28\%$ $[1{,}04;1{,}55]$ & $98{,}5\%$ $[97{,}2;99{,}5]$ & $0{,}990$ $[0{,}98;1{,}00]$ & $100\%$ / $99{,}5\%$ $[98{,}5;100]$ & $(6;0{,}65)$ ($35+/65-$): $98/100$, Spec $[91{,}7;100]$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig11_prospective_prediction.png}
+  \caption{UITF v0.6.1 / Phase 3 v2 zéró-illesztésű prospektív validáció (280 független látatlan Hamilton-realizáció, 1240 eset, $B=5000$ seed-klaszter CI). A kiegyensúlyozott $N=6$ Cohort C ($194$ pos / $206$ neg, $R=3..6$) egész $R_\delta^{\mathrm{pack}}$-érték predikciós pontossága $98{,}5\%$ ($100\%$ $\pm 1$), a full-pack ($R=6$) bináris osztályozás pontossága $99{,}8\%$ ($399/400$), érzékenysége $100{,}0\%$ $[100{,}0;\,100{,}0]$, specificitása $99{,}5\%$ $[98{,}5;\,100{,}0]$.}
+  \label{fig:v06_fig11}
+\end{figure}
+
+% =============================================================================
+% 5. FEJEZET: KÖRNYEZETI DINAMIKA — HOMOGENIZÁCIÓ, DYSON, CROSSOVER ÉS FALSZIFIKÁCIÓ
+% =============================================================================
+\section{Környezeti dinamika: Cserecsatolás-indukált homogenizáció, Dyson-elmélet, spektrális keverék és falszifikáció (v0.6.1 Phase 2b--2i)}
+
+A 2D fázistérkép (\ref{fig:v06_fig2}. ábra) felfedte, hogy az izotróp $SU(2)$-invariáns Heisenberg fürdő ($H_{EE} = \sum_{1\le i<j\le N} J_{ij}\,\vec{\sigma}^{(E_i)}\!\cdot\!\vec{\sigma}^{(E_j)}$) közepes csatoláson ($\lambda_{EE} \in [0{,}2;\, 2{,}0]$) erodálja a késői rekurrencia-szárnyakat, erősebb csatoláson ($\lambda_{EE} \gtrsim 4{,}5$ az alapseeden) viszont $R_\delta^{\mathrm{pack}}$-t $4$-ről $5$-re emeli ($\mathcal{J}_{\mathrm{arrow}} = 0{,}9717$). Ennek ok-okozati és falszifikálható elemzését a Phase 2b--2i sorozat végezte el (\texttt{spinlock\_study}, \texttt{spectral\_crossover}, \texttt{rigorous\_verification}, \texttt{phase2e..2i}).
+
+\subsection{A spektrális rés és az 1. rendű időfüggő Dyson-prediktor formális specifikációja}
+A hibrid Hamilton-operátor $H_{SE}(\lambda) = \sigma_z^{(S)} \otimes \hat{B}_E + \mathbb{I}_S \otimes \lambda \hat{H}_E$, ahol a környezeti csatolási operátor egy homogén és egy zérus átlagú inhomogén tagra bontható:
+\begin{equation}
+  \hat{B}_E = \sum_{k=1}^{N} g_k\,\sigma_x^{(E_k)} = 2\bar{g}\,\hat{S}_x + \delta\hat{B}_E, \qquad
+  \bar{g} = \frac{1}{N}\sum_{k=1}^{N} g_k, \qquad
+  \delta\hat{B}_E = \sum_{k=1}^{N} (g_k - \bar{g})\,\sigma_x^{(E_k)}, \qquad
+  \hat{S}_x = \frac{1}{2}\sum_{k=1}^{N} \sigma_x^{(E_k)}
+  \label{eq:be_decomp}
+\end{equation}
+A perturbációs felbontás $H_{SE}(\lambda) = H_0(\lambda) + V$, ahol $H_0(\lambda) = 2\bar{g}\,\sigma_z^{(S)}\otimes \hat{S}_x + \mathbb{I}_S \otimes \lambda \hat{H}_E$ és $V = \sigma_z^{(S)} \otimes \delta\hat{B}_E$. Mivel $[\hat{H}_E, \hat{S}_E^2] = 0$ és $[\hat{H}_E, \hat{S}_x] = 0$, a teljes $S = N/2$ szimmetrikus Dicke-szektor ($N+1$ állapot, bázismátrix $D$, projektor $\hat{P}_{\mathrm{sym}} = D^\dagger D$, súly $w_{\mathrm{sym}} = \langle\psi|\mathbb{I}_S\otimes\hat{P}_{\mathrm{sym}}|\psi\rangle$) $\hat{H}_E$ alatt egzaktul degenerált ($E_{\mathrm{sym}}$), és létezik szimultán $(\hat{H}_E, \hat{S}_x)$ sajátbázis $\{|a, m_x\rangle\}$.
+
+\textbf{Wigner--Eckart $\Delta S = 1$ kiválasztási szabály:} Mivel $\delta\hat{B}_E$ egyes spinenként ható $\sigma_x^{(E_k)}$ operátorok lineáris kombinációja, rang-1 szférikus tenzorként transzformálódik a globális $SU(2)$ forgatások alatt. A Wigner--Eckart tétel értelmében $\langle S', m' | \delta\hat{B}_E | S=N/2, m \rangle = 0$ minden $|S' - N/2| > 1$ szektorra, és mivel $\hat{P}_{\mathrm{sym}}\delta\hat{B}_E\hat{P}_{\mathrm{sym}} = 0$, az elsőrendű csatolás kizárólag a $S = N/2 - 1$ szektorba visz át (a numerikus ellenőrzésben \texttt{acc\_S2\_err} $< 10^{-11}$). A teljes és a csatolással ténylegesen elérhető spektrális rés, valamint a másodrendű perturbációs súly:
+\begin{align}
+  \Delta_{\mathrm{all}} &= \min_{a \notin S=N/2} |E_a - E_{\mathrm{sym}}|, &
+  \Delta_{\mathrm{acc}} &= \min_{a \notin S=N/2,\; c_a > 10^{-10}} |E_a - E_{\mathrm{sym}}|, \label{eq:gaps_def}\\
+  c_a &= \|D\,\delta\hat{B}_E\,|v_a\rangle\|_2, &
+  \Gamma_{\mathrm{pert}} &= \sum_{a \notin S=N/2,\; c_a > 10^{-10}} \frac{c_a^2}{(E_a - E_{\mathrm{sym}})^2} \label{eq:gamma_def}
+\end{align}
+A $|0\rangle_S$ ($s=+1$) és $|1\rangle_S$ ($s=-1$) ágak külön-külön fejlődnek $H_{0,s} = 2 s \bar{g}\hat{S}_x + \lambda\hat{H}_E$ és $V_s = s\,\delta\hat{B}_E$ alatt; $|0\rangle^{\otimes N} = \sum_{m_x'} d_{m_x'} |N/2, m_x'\rangle$. Az interakciós képben az 1. rendű időfüggő Dyson-amplitúdó ($M_{a,m_x'} = \langle a, m_x | \delta\hat{B}_E | N/2, m_x' \rangle$, $\omega_{a,m_x',s} = \lambda(E_a - E_{\mathrm{sym}}) + 2 s \bar{g}(m_x - m_x')$):
+\begin{equation}
+  A_{a,s}^{(1)}(\lambda, \tau_c) = -i s \sum_{m_x'} d_{m_x'} M_{a,m_x'} \int_0^{\tau_c} e^{i\omega_{a,m_x',s} t}\,dt
+  = -i s \tau_c \sum_{m_x'} d_{m_x'} M_{a,m_x'} e^{\frac{i}{2}\omega_{a,m_x',s}\tau_c}\,\mathrm{sinc}\!\left(\frac{\omega_{a,m_x',s}\tau_c}{2\pi}\right)
+  \label{eq:dyson_amp}
+\end{equation}
+A Schrödinger-képbe visszatranszformált és áganként normált 1. rendű Dyson-állapot és prediktált szivárgás ($L_s^{(1)} = \sum_{a\notin\mathrm{sym}} |A_{a,s}^{(1)}|^2$):
+\begin{equation}
+  |\phi_{\mathrm{Dyson},s}^{(1)}(\tau_c)\rangle = \frac{e^{-i H_{0,s}\tau_c}\big(|0\rangle^{\otimes N} + \sum_{a\notin\mathrm{sym}} A_{a,s}^{(1)}|a\rangle\big)}{\sqrt{1 + L_s^{(1)}}}, \qquad
+  L_{\mathrm{Dyson}}^{(1)} = \frac{1}{2}\big(L_+^{(1)} + L_-^{(1)}\big), \qquad
+  L_{\mathrm{pred}} = \frac{1}{2}\sum_{s=\pm 1}\frac{L_s^{(1)}}{1 + L_s^{(1)}}
+  \label{eq:dyson_state}
+\end{equation}
+A spektrális osztályozás $6 \le \lambda \le 32$-re szigorúan a $\Delta_{\mathrm{acc}}$ rés alapján történik: $G_1$ ($\Delta_{\mathrm{acc}} \ge 2|\bar{g}|/\lambda$), $G_2$ ($2|\bar{g}|/32 \le \Delta_{\mathrm{acc}} < 2|\bar{g}|/\lambda$) és $G_3$ ($\Delta_{\mathrm{acc}} < 2|\bar{g}|/32$, aránya $p_{\mathrm{deg}} \equiv |G_3|/M$), míg $\Gamma_{\mathrm{pert}}$ külön folytonos prediktorként szerepel.
+
+\subsection{Kommutáló pointer-algebra, cserecsatolás-homogenizáció és az $m^*$-szabály falszifikációja}
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{Dicke-altér elszigetelés vs.\ $SU(2)$-sértő ellenpróba (\ref{fig:v06_fig3}. ábra):} Izotróp $H_{EE}$-vel $w_{\mathrm{sym}}$ $0{,}8190$-ről ($\lambda=0$) $0{,}9915$-re ($\lambda=16$) nő. Azonos Frobenius-normájú, $SU(2)$-sértő $H_{EE}^{\mathrm{aniso}}$ mellett $w_{\mathrm{sym}}$ $0{,}16\text{--}0{,}35$-re esik, $\mathcal{J}_{\mathrm{arrow}}$ pedig már $\lambda=1{,}0$-nél $0{,}0000$-ra omlik ($M=40$ seeden $P(R=N)=0{,}00$).
+  \item \textbf{A redundancia valódi forrása és a cserecsatolás-homogenizáció (\ref{fig:v06_fig8}--\ref{fig:v06_fig10}. ábra):} Az előjel-váltó (\texttt{F1}, $\bar{g}=0$) ágon $\lambda=0$-nál $w_{\mathrm{sym}} = 0{,}0852$ mellett is $R_\delta^{\mathrm{pack}} = 4$, $\mathcal{J}_{\mathrm{arrow}} = 0{,}6068$ --- tehát a Dicke-súly \textbf{nem szükséges} az IRK-hoz, a redundanciát a \textbf{kommutáló pointer-csatolási algebra} hozza létre. Az izotróp $H_{EE}$ hatása a \textbf{cserecsatolás-indukált hozzáférhetőségi homogenizáció}: $\lambda=0\to 8$ között az egyqubites szórás $\sigma_A(1)$ $4{,}1\times\text{--}11{,}9\times$-esére csökken ($N=5, M=40$: $\sigma_A(1): 0{,}0938 \to 0{,}0079$, míg $\overline{\mathcal{A}}_1: 0{,}8892 \to 0{,}9904$ és $\mathcal{A}_{\min}(1): 0{,}7396 \to 0{,}9769$; \ref{tab:v06_homog}. táblázat). A $w_{\mathrm{sym}}$, $R_\delta^{\mathrm{pack}}$ és $\Xi_{\mathrm{buf}}$ három különálló fizikai mennyiség (\ref{fig:v06_fig3}. ábra 6. panel).
+  \item \textbf{Az $m^*$-szabály formális falszifikációja és matched-$S$ $\delta$-scan (\ref{fig:v06_fig9}--\ref{fig:v06_fig10}. ábra):} A homogenizált rezsim empirikus szabálya ($m^* = \min\{m : \overline{\mathcal{A}}_{\mathrm{rec}}(m) \ge 1-\delta\}$, $R_{\mathrm{rule}} = \lfloor N/m^*\rfloor$) $\lambda=8$-nál 4/4 ágon egyezik, és egzakt \texttt{AZON} elégséges feltétele $\max\{\mathcal{A}(F): |F|=m^*-1\} < 1-\delta \le \min\{\mathcal{A}(F): |F|=m^*\}$ ($0/14$ hiba). \textbf{Általános tételként azonban hamis:} 200 véletlen inhomogén kvantumállapoton $61{,}5\%$-ban hibázik ($118/200$ alulbecslés $+2$-ig, pl.\ \texttt{Ref\_lam0}: $4>2$; és $5/200$ felülbecslés $-1$-ig, pl.\ a reprodukált $N=4$, $g=(0{,}785;\, 0{,}785;\, 0{,}785;\, 0{,}43)$, $\tau=1{,}0$ tiszta dephasing állapot: $\overline{\mathcal{A}}_1=0{,}917 \implies m^*=1, R_{\mathrm{rule}}=4$, de $\mathcal{A}_{\min}(1)=0{,}666 \implies R_{\mathrm{pack}}=3 < 4$). A matched-entropy ($S_S = 1{,}000 \pm 0{,}005$) \texttt{F4} ($N=5, \tau=0{,}4533$) és \texttt{F5} ($N=7, \tau=0{,}4200$) ágakon ($M=40$ seed) a lockolás növeli $\overline{\mathcal{A}}_1$-et ($\Delta\mathcal{A}_1 = +0{,}0196$ ill.\ $+0{,}0145$), míg az \texttt{F5} $\Delta R = -0{,}975$ ugrása egzakt DP $\delta \in [0{,}05;\, 0{,}20]$ scan alapján küszöb-artefaktum: $\Delta R = -1$ a $\delta \in [0{,}09;\, 0{,}12]$ és $\delta \in [0{,}17;\, 0{,}20]$ sávokban lép fel, míg $\delta \in [0{,}05;\, 0{,}08]$ és $[0{,}13;\, 0{,}16]$ mellett $\Delta R = 0$. Az \texttt{F1}($\lambda=8$, $S_S=0{,}342$) és \texttt{F3}($S_S=0{,}866$) ágakon $R=0$ entropikusan kényszerített ($S_S < 0{,}9$). Tiszta globális állapotban a teljes környezeti Holevo-azonosság általánosan $\chi_{\mathrm{ptr}}(S:E) = S(\rho_S)$, ami kiegyensúlyozott pointer-eloszlásnál ($H_{\mathrm{ptr}}=1\,$bit, pure dephasing) adja a $\max|\mathcal{A}_{\mathrm{rec,ptr}}(S\mid E) - S_S| = 4{,}44\times 10^{-16}$ (\texttt{AZON}) egyezést.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Cserecsatolás-indukált hozzáférhetőségi homogenizáció ($N=5, M=40, \tau_c=0{,}8$) és egyedi falszifikációs ágak.}
+  \label{tab:v06_homog}
+  \begin{tabular}{l c c c c c c c}
+    \toprule
+    \textbf{Ág / $\lambda_{EE}$} & $S_S$ & $\overline{\mathcal{A}}_1$ & $\sigma_A(1)$ & $\mathcal{A}_{\min}(1)$ & $R_\delta^{\mathrm{pack}}$ & $\lfloor N/m^*\rfloor$ & \textbf{Megjegyzés} \\
+    \midrule
+    Ensemble $\lambda=0{,}0$ ($M=40$) & $1{,}000$ & $0{,}8892$ & $0{,}0938$ & $0{,}7396$ & $4{,}00$ & $2{,}00$ & \texttt{suff=0\%} \\
+    Ensemble $\lambda=1{,}0$ ($M=40$) & $1{,}000$ & $0{,}9436$ & $0{,}0477$ & $0{,}8613$ & $4{,}35$ & $5{,}00$ & \texttt{suff=35\%} \\
+    Ensemble $\lambda=4{,}0$ ($M=40$) & $1{,}000$ & $0{,}9826$ & $0{,}0141$ & $0{,}9575$ & $4{,}90$ & $4{,}92$ & \texttt{suff=90\%} \\
+    Ensemble $\lambda=8{,}0$ ($M=40$) & $1{,}000$ & $0{,}9904$ & $0{,}0079$ & $0{,}9769$ & $4{,}95$ & $4{,}92$ & $11{,}9\times$ $\sigma$-csökkenés \\
+    \midrule
+    \texttt{F1\_lam0} ($w_{\mathrm{sym}}=0{,}085$) & $1{,}000$ & $0{,}8091$ & $0{,}3509$ & $0{,}1083$ & $4$ & $2$ & Dicke nem szükséges \\
+    \texttt{F1\_lam8} ($\bar{g}=0$) & $0{,}342$ & $0{,}0593$ & $0{,}0198$ & $0{,}0265$ & $0$ & $0$ & Entrop.\ korlátos \\
+    \texttt{F4\_lam8} ($N=5, \tau=0{,}453$) & $0{,}997$ & $0{,}7148$ & $0{,}0425$ & $0{,}6616$ & $2$ & $2$ & Matched-$S$, $\Delta\mathcal{A}_1>0$ \\
+    \texttt{F5\_lam8} ($N=7, \tau=0{,}420$) & $0{,}998$ & $0{,}6609$ & $0{,}0211$ & $0{,}6308$ & $2$ & $2$ & $\Delta R=-1$ $\delta$-artefaktum \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig3_spinlock_scaling.png}
+  \caption{Phase 2b mechanizmus-verifikáció: Dicke-súly ($w_{\mathrm{sym}}$), $\bar{g}$-homogenizációs konvergencia, $SU(2)$-sértő $H_{EE}^{\mathrm{aniso}}$ ellenpróba, $N=5,6,7$ méretskálázás, 40-seedes statisztika és a nem-összevonható 2D $(\Xi_{\mathrm{buf}}, \mathcal{J}_{\mathrm{arrow}})$ fázissík.}
+  \label{fig:v06_fig3}
+\end{figure}
+
+\subsection{Dyson-skálázás, G1/G2/G3 keverék, $N=5..8$ crossover és nagy-$\lambda$ lecsengés}
+\begin{itemize}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{Dyson-skálázás (\ref{fig:v06_fig4}, \ref{fig:v06_fig5}, \ref{fig:v06_fig9}. ábra):} A seedek $50\%$-ában ($N=5$) és $75\%$-ában ($N=6$) $\Delta_{\mathrm{acc}} > \Delta_{\mathrm{all}}$. Fix $\tau_c=0{,}8$ mellett $\lambda \in [8, 64]$-on az 1. rendű Dyson relatív hiba $O(\lambda^{-1})$ skálázású ($\mathrm{slope}=-0{,}9271\pm 0{,}0303$, $R^2=0{,}99787$, \texttt{MOD}); $\lambda>64$ felett eltérés jelenik meg ($[8,256]$: $-0{,}7659$). $M=80$ seeden ($\lambda=6$) $L_{\mathrm{exact}}/L_{\mathrm{Dyson}}^{(1)}$ mediánja $0{,}9884$ ($6\Delta_{\mathrm{acc}}\ge 2$, $n=60$) és $0{,}9784$ ($6\Delta_{\mathrm{acc}}<2$, $n=20$).
+  \item \textbf{G1/G2/G3 bontás és véges-ablakos padló (\ref{fig:v06_fig6}--\ref{fig:v06_fig9}. ábra):} A per-seed medián leakage-kitevő $\lambda \in [5, 32]$-n ($M=40, 80, 160$) stabilan $-2{,}010 / -2{,}013 / -2{,}014\;[-2{,}045;\,-1{,}992]$. A $[5, 32]$ ablakban a számtani átlag $-0{,}656$-os ellapulását a $3/40$ ($7{,}5\%$) $G_3$ realizáció ($\Delta_{\mathrm{acc}} < 2|\bar{g}|/32$) okozza ($\lambda=32$-nél $94{,}2\%$ részesedés; $G_3$ elhagyásával $-2{,}195$, $R^2=0{,}9961$). A globális $\mathrm{Spearman}(\Delta_{\mathrm{acc}}, \mathrm{slope})$ $M=80$-nál nem szignifikáns ($\rho=0{,}147, p=0{,}194$). Látatlan $M=200$ ($N=5$) seeden a $\Gamma_{\mathrm{pert}}$ prediktor előzetes diagnosztikai eredménye $\mathrm{ROC\_AUC}=0{,}9911$ ($n_{\mathrm{pos}}=4, n_{\mathrm{neg}}=196$, kis pozitív mintaszám miatt előzetes spektrális jelzésként kezelve a Phase 3 v2 mellett). A $\lambda \le 4096$-ig követett $N=5$ és $N=6$ kohorszokban a $G_3$ abszolút szivárgása is lecseng ($N=5$: $0{,}1120 \to 2{,}47\times 10^{-5}$; $N=6$: $0{,}1260 \to 1{,}80\times 10^{-3}$), tehát a $[5,32]$ ablakbeli padló nem állandó aszimptotikus fizikai korlát.
+  \item \textbf{$N=5..8$ véges méretű crossover (\ref{fig:v06_fig7}--\ref{fig:v06_fig10}. ábra):} Finom $\Delta\lambda=0{,}1$ rácson ($M=40$/méret, $g_8=0{,}93$) az $N=5\text{--}8$ tartományban a vizsgált minták alapján nem mutatható ki statisztikailag szignifikáns méretfüggő crossover-eltolódás ($\Delta\lambda_{50} = +0{,}419 \pm 0{,}282$, 95\% CI $[-0{,}092;\, +1{,}023]$, $z=1{,}49$). A $\lambda \in [0, 32]$ tartományon a korlátozott $(1-p_{\mathrm{excl}})\,\mathrm{Hill}(\lambda)$ ($P_{\max} \ge \hat{P}(32)$) 29--88 \texttt{AICc}-ponttal veri a $P_{\max}=1$-et. A $\lambda \le 4096$-ig vizsgált $N=5$ és $N=6$ kohorszokban ($M=40$) mind a 40 realizáció elérte a teljes pakolási redundanciát rendre $\lambda=128$, illetve $\lambda=1024$ értéknél ($N=7, 8$-ra a $\lambda>32$ tartományt nem vizsgáltuk).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig4_spectral_crossover.png}
+  \caption{Phase 2c: $\Delta_{\mathrm{acc}}$ vs.\ $\Delta_{\mathrm{all}}$, $\Gamma_{\mathrm{pert}}$ vs.\ szivárgás ($\rho=0{,}88/0{,}83$), $[5,32]$ ablak-audit (átlag vs.\ medián) és 40-seedes crossover.}
+  \label{fig:v06_fig4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig5_rigorous_verification.png}
+  \caption{Phase 2d: 1. rendű Dyson-elmélet vs.\ exakt szivárgás, per-seed vs.\ ensemble kitevő, $N=5..8$ binomiális Clopper--Pearson/Wilson CI-k és $SU(2)$ falszifikáció.}
+  \label{fig:v06_fig5}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig6_resonance_decomp.png}
+  \caption{Phase 2e: G1/G2/G3 spektrális bontás ($M=40, 160$ $N=5$; $M=40$ $N=6$), $C_g(\lambda)$ frakcionális hozzájárulás és abláció (G3 elhagyása: $-0{,}656 \to -2{,}195$).}
+  \label{fig:v06_fig6}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig7_referee_audit.png}
+  \caption{Phase 2f: véges-ablakos padló-diagnosztika, teljes $M=80$ Dyson-rétegek, finom $\Delta\lambda=0{,}1$ $N=5..8$ crossover (\texttt{AICc}) és nem-szignifikáns méreteltolódás ($z=1{,}49$).}
+  \label{fig:v06_fig7}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig8_closure_audit.png}
+  \caption{Phase 2g: Dyson 256-farok, matched-$S$ $M=40$ eltolódások, keverék-dekompozíció, $\lambda \in [0,32]$ telítődés és teljes $\overline{\mathcal{A}}_{\mathrm{rec}}(m)$ profilok.}
+  \label{fig:v06_fig8}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig9_final_audit.png}
+  \caption{Phase 2h: Dyson $[8,64]$ \texttt{MOD} kapu vs.\ $>64$ eltérés, szórás-összehúzódás ($4{,}1\times\text{--}10{,}4\times$), egzakt DP $\delta \in [0{,}05;\,0{,}20]$ scan, $M=40/80/160$ stabilitás, \texttt{unlocked@32} diagnosztika és korlátozott keverék.}
+  \label{fig:v06_fig9}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v06_fig10_phase2i_audit.png}
+  \caption{Phase 2i: $m^*$-szabály falszifikáció (200 állapot), $\sigma_A(1)/\mathcal{A}_{\min}(1)$ homogenizáció, előzetes out-of-sample G3 diagnosztika ($n_{\mathrm{pos}}=4$) és $\lambda \in [8,4096]$ G3-lecsengés ($N=5,6$: 40/40).}
+  \label{fig:v06_fig10}
+\end{figure}
+
+% =============================================================================
+% 6. FEJEZET: OPCIONÁLIS EFT-KITERJESZTÉS — II. RÉTEG PHI_T ÉS PTA (v0.5a)
+% =============================================================================
+\section{Opcionális 3. szintű EFT-kiterjesztés: Effektív metrikus skalármező ($\Phi_T$) és PTA-falak (v0.5a)}
+
+A II.\ réteg $\Phi_T$ mezője az UITF-hez illesztett, opcionális makroszkopikus EFT-hipotézis (a $\rho_G, \mathcal{A}, \mathcal{R} \to \Phi_T$ mikroszkopikus híd nyitott kérdés). Einstein-keretben:
+\begin{equation}
+  S = \int d^4 x \sqrt{-g}\left[\frac{M_{\mathrm{Pl}}^2}{2}R - \frac{1}{2}g^{\mu\nu}\nabla_\mu\Phi_T\nabla_\nu\Phi_T - V(\Phi_T)\right] + S_{\mathrm{matter}}\!\left[\psi_m,\; g_{\mu\nu}^{\mathrm{eff}}\right]
+  \label{eq:phi_action}
+\end{equation}
+ahol $g_{\mu\nu}^{\mathrm{eff}} = A^2(\Phi_T) g_{\mu\nu} + B(\Phi_T)\nabla_\mu\Phi_T\nabla_\nu\Phi_T$, a teljes konformális--diszformális Euler--Lagrange mezőegyenlet pedig ($\mathcal{T}^{\mu\nu} \equiv \sqrt{g^{\mathrm{eff}}/g}\,T_{\mathrm{J}}^{\mu\nu}$):
+\begin{equation}
+  \Box_g\Phi_T - V'(\Phi_T) + A A' g_{\mu\nu}\mathcal{T}^{\mu\nu} + \frac{1}{2}B'\mathcal{T}^{\mu\nu}\nabla_\mu\Phi_T\nabla_\nu\Phi_T - \nabla_\mu\!\big(B\mathcal{T}^{\mu\nu}\nabla_\nu\Phi_T\big) = 0
+  \label{eq:phi_eom}
+\end{equation}
+Tiszta konformális csatolásnál ($B=0$) fennáll a mértékinvariáns konformális önvédelem ($\mathrm{gauge\_diff} = 3{,}80\times 10^{-14}$, \texttt{AZON}; $\Gamma_{\mathrm{conf}}(\zeta;\beta_g) = (3 + \beta_g^2\cos\zeta)/8$), míg nem-konformális SL-szivárgásnál ($\epsilon_{\mathrm{SL}} \neq 0$) a véges pulzártávolságú autokorreláció $\Gamma_{\mathrm{SL},aa}(x_L) \to \frac{3\pi}{8} x_L$ (zárt $\mathrm{Si}/\mathrm{Ci}$ vs.\ 2D kvadratúra: $\mathrm{rel\_err} = 2{,}322\times 10^{-15}$, \texttt{VERIF}). A 67 pulzáros szintetikus PTA-pipeline torzítatlan ORF-visszanyerést adott (\texttt{GR HD: 1,07 sigma}, \texttt{ST: 0,66 sigma}, \texttt{Massive: 0,30 sigma}). A külső empirikus falakat a \ref{tab:pta_bounds}. táblázat és a \ref{fig:v05a_orf}--\ref{fig:v05a_fmap}. ábra összegzi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05a_fig1_orf_pta_sim.png}
+  \caption{v0.5a ($\Phi_T$): egzakt ORF-görbék, 67 pulzáros szintetikus PTA-pipeline (\texttt{VERIF}), $\zeta=82^\circ$ idősor és véges-$x_L$ SL-erősödés ($\sqrt{\Gamma_{\mathrm{SL},aa}}=87{,}1\times$ $1\,$kpc, $10\,$nHz-en).}
+  \label{fig:v05a_orf}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05a_fig2_falsification_map.png}
+  \caption{v0.5a 2D empirikus kizárási térképek (\texttt{EMP}): NANOGrav 15yr SL-érzékenység, PTA tömeg-cutoff, Cassini PPN, PSR~J0337+1715, koherens PTA-haló és GW170817.}
+  \label{fig:v05a_fmap}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{A II.\ réteg ($\Phi_T$) empirikus kizárási falai (v0.5a; valamennyi sor \texttt{EMP} kategória).}
+  \label{tab:pta_bounds}
+  \begin{tabularx}{\textwidth}{lll>{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Megfigyelés} & \textbf{Mennyiség} & \textbf{Határ} & \textbf{Következmény} \\
+    \midrule
+    NG15 SL \cite{hu2025,chen2024} & $|\epsilon_{\mathrm{SL}}|$ & $\lesssim 0{,}011\text{--}0{,}031$ & Előzetes munkaponti becslés ($87{,}1\times$ erősödés; végleges: PTA-likelihood). \\
+    PTA sáv \cite{agazie2023} & $m_\Phi$ & $> 2{,}48\times 10^{-22}\,$eV & Teljes sztochasztikus PTA-sáv ($2\text{--}60\,$nHz) evaneszcens. \\
+    Cassini \cite{bertotti2003} / PSR \cite{voisin2020} & $|\alpha|$ & $\le 3{,}39\times 10^{-3}$ / $1{,}90\times 10^{-3}$ & Árnyékolatlan lineáris konformális csatolásra. \\
+    PTA haló \cite{smarra2023,smarra2024} & $|\alpha|$ ($f_{\mathrm{DM}}=1$) & $\le 1{,}51\times 10^{-7}$ & $m_\Phi = 10^{-23}\,$eV koherens galaktikus haló esetén. \\
+    GW170817 \cite{abbott2017} & $|c_T/c - 1|$ & $\le 3{,}0\times 10^{-15}$ & Diszformális fénykúp-eltérés lefojtva. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+% 7. FEJEZET: OPCIONÁLIS FOTONIKUS KITERJESZTÉS — V-VI. RÉTEG OSI (v0.5b)
+% =============================================================================
+\section{Opcionális 3. szintű fotonikus kiterjesztés: Opto-Szemantikai Interfész (v0.5b)}
+
+A \texttt{uitf\_v05b\_core/sim.py} (\texttt{6/6 PASS}, QuTiP~5.3.1 kereszt-ellenőrzés) kétmódusú préselt vákuumon (TMSV, $S_{\mathrm{ent}}=1{,}771\,$bit) gépi pontossággal ellenőrizte a \emph{no-communication} azonosságot ($\mathrm{TD}_U = 4{,}78\times 10^{-16}$, $\chi=0$, $\Delta_{\mathrm{QuTiP}}=1{,}45\times 10^{-15}$, \texttt{AZON/VERIF}). A veszteséges termikus bozonikus csatornán \cite{giovannetti2014,merhav1994,caves1994} a polikromatikus Holevo-kapacitás KKT-optimuma egzaktul eltolt Planck-burkológörbe ($T_{\mathrm{eff}}=671{,}9\,$K $M=32$-nél; $672{,}6\,$K $M=24$-nél, hiba $1{,}67\times 10^{-16}$, \texttt{AZON}), a fázis-invariáns direkt fotonszámlálás (DD, Glauber--Lachs \cite{glauber1963,lachs1965}) pedig éles termikus--kvantum ablakban ($u^* = hf/k_B T = 8{,}98;\, 12{,}12;\, 14{,}81$) csúcsosodik.
+
+A $d=16, M=16$ polikromatikus Monte Carlo szimulációban ($N_{\mathrm{test}}=10\,000$, \ref{fig:v05b_ch}--\ref{fig:v05b_sem}. ábra, \ref{tab:v05b_perf}. táblázat) minden dekódoló a Gauss Rate-Distortion plafon \cite{shannon1948,cover2006} alatt marad ($\max\Delta = -0{,}0067$ JSCC @ $E=2000\,k_B T$, $B=5000$ szimultán 95\% bootstrap CI $[-0{,}0067;\,-0{,}0066]$, $P_{\mathrm{boot}}=0$), a JSCC közel duplázza a rekonstrukciós score-t ($0{,}838$ vs.\ $0{,}424$), a fázis-diffúziós átmenetnél ($\sigma_\phi^* = 0{,}73\,$rad) a DD-OSI változatlan ($|\Delta F_{\mathrm{DD}}|=0{,}0004$), a blokk-forgatásos $SO(16)$ bázis-elhangolásnál pedig $F_{\mathrm{sem}}(\vartheta) = F_0(2\cos\vartheta - 1)$ pontosan $\vartheta=60^\circ$-nál nullára esik.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05b_fig1_channel_physics.png}
+  \caption{v0.5b bozonikus csatornafizika: kapacitás-hierarchia, polikromatikus KKT = Planck ($T_{\mathrm{eff}}=671{,}9\,$K), DD termikus--kvantum ablak ($u^*=8{,}98\text{--}14{,}81$) és 2D vevői fázistérkép.}
+  \label{fig:v05b_ch}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{uitf_v05b_fig2_osi_semantics.png}
+  \caption{v0.5b end-to-end OSI ($d=16, M=16, N_{\mathrm{test}}=10\,000$): Rate-Distortion fal ($\max\Delta=-0{,}0067$), fázis-átmenet ($\sigma_\phi^*=0{,}73\,$rad), MSE-bontás és $SO(16)$ $60^\circ$-os elhangolás.}
+  \label{fig:v05b_sem}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{v0.5b polikromatikus OSI kulcsmunkapontok ($N_{\mathrm{test}}=10\,000$, $B=5000$ bootstrap CI).}
+  \label{tab:v05b_perf}
+  \begin{tabularx}{\textwidth}{lccc>{\raggedright\arraybackslash}Xc}
+    \toprule
+    \textbf{Munkapont} & \textbf{Hol-RD} & \textbf{JSCC} & \textbf{DD / Naiv} & \textbf{Eredmény} & \textbf{Kat.} \\
+    \midrule
+    $E\approx 43{,}5\,k_B T, \sigma_\phi=0$ & 0,914 & 0,824 & 0,553 / 0,387 & JSCC $[0{,}823;\,0{,}826]$ $>2\times$ Naiv; DD $>$ Naiv. & \texttt{MOD} \\
+    $E=2000\,k_B T, \sigma_\phi=0$ & 0,9998 & 0,9931 & -- & $\max\Delta=-0{,}0067$, szim.\ 95\% CI $[-0{,}0067;\,-0{,}0066]$, $P_{\mathrm{boot}}=0$. & \texttt{VERIF} \\
+    $E=200\,k_B T, \sigma_\phi=2{,}5$ & 0,987 & 0,009 & 0,794 / -- & $\sigma_\phi^*=0{,}73\,$rad; $|\Delta F_{\mathrm{DD}}|=0{,}0004$. & \texttt{MOD} \\
+    $E=500\,k_B T, \vartheta=60^\circ$ & -- & $+0{,}004$ & -- & $F_{\mathrm{sem}}(\vartheta)=F_0(2\cos\vartheta-1)$ ($\Delta=0{,}0187$). & \texttt{AZON} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+% 8. FEJEZET: INTEGRÁLT ARCHITEKTÚRA, MÉRLEG ÉS REPRODUKCIÓS ÚTMUTATÓ
+% =============================================================================
+\section{Integrált hatrétegű architektúra, fejlesztési mérleg és reprodukciós útmutató}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{A UITF v0.1--v1.0 fejlesztési és verifikációs mérlege (v0.6.1 lezárt mérföldkő: 39/39 kapu PASS).}
+  \label{tab:roadmap}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l l >{\raggedright\arraybackslash}X c}
+    \toprule
+    Verzió & Célréteg & Kategória & Fő eredmény / Nyitott irány & Státusz \\
+    \midrule
+    v0.1--v0.2 & I--VI.\ alap & Elméleti & Hatrétegű architektúra, operatív $\mathcal{A}, R_\delta^{\mathrm{avg}}$ és IRK definíciók. & \textbf{Kész} \\
+    v0.3 & III.\ (LIH/IRK) & \texttt{AZON/MOD} & 4--8 qubit komplementaritás ($8{,}88\times 10^{-16}$), $H_{EE}$ erózió, $11{,}6\times$ trend. & \textbf{Kész} \\
+    v0.4 & IV.\ (IQDC) & \texttt{VERIF/MOD} & 6 qubit CPMG/SL, bath aging, 2:1 rezonancia, protokoll-LIIH. & \textbf{Kész} \\
+    v0.5a & II.\ ($\Phi_T$, PTA) & \texttt{VERIF/EMP} & Konformális önvédelem, 67-pulzáros pipeline, 2D PTA/PPN/GW170817 falak. & \textbf{Kész} \\
+    v0.5b & V--VI.\ (OSI) & \texttt{AZON/MOD} & No-comm, Gauss-GMI, Planck KKT, DD ablak, RD plafon, $SO(16)$ elhangolás. & \textbf{Kész} \\
+    v0.6.1 & I, III--IV.\ mag & \texttt{AZON/VERIF/MOD} & Időtlen Page--Wootters, szelet-$H_{\mathrm{ptr}}$, $R_\delta^{\mathrm{pack}}$, éles LIIH, Magnus/XY-4, homogenizáció, Dyson/G1--G3, $N=5..8$ crossover, zéró-illesztésű prospektív validáció (39/39 PASS). & \textbf{Kész} \\
+    v1.0 & Archívum / nyitott & Tervezett & GitHub/Zenodo csomag, teljes PTA-likelihood, fotonikus IRK, $\rho_G\to\Phi_T$ híd. & Következő \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Reprodukciós környezeti mátrix, kapu-hatókör és futtatási sorrend (v0.3--v0.6.1)}
+A saját forráskód szintaktikai kompatibilitása és a külső függőségek Python-verziókövetelményei két külön kérdés, ezért két környezetet dokumentálunk: (1) \textbf{Referencia futtatási környezet (macmini2023):} Python~3.15.2, \texttt{NumPy 2.5.5}, \texttt{SciPy 1.18.1}, \texttt{Matplotlib 3.11.2}, \texttt{QuTiP 5.3.1} (a v0.3--v0.6.1 végleges számai és mind a 20 ábra ezen készültek); (2) \textbf{Python~3.9 kompatibilitás (macbookneo):} a saját szkriptek szintaktikailag Python~3.9-kompatibilisek (\texttt{from \_\_future\_\_ import annotations}, klasszikus \texttt{typing}), futtatásukhoz Python~3.9-et támogató csomagverziók (pl.\ \texttt{NumPy 1.26.x}, \texttt{SciPy 1.13.x}, \texttt{Matplotlib 3.9.x}) szükségesek.
+
+A címlapon szereplő \textbf{39/39 kiadási kapu} kizárólag a 10 véglegesített v0.6.1 szkript automatizált regressziós és analitikus/numerikus verifikációs kapuit összesíti (\texttt{core}: 6/6, \texttt{arrow\_sim}: 10/10, \texttt{spinlock\_study}: 4/4, \texttt{spectral\_crossover}: 2/2, \texttt{rigorous\_verification}: 3/3, \texttt{phase2e}: 3/3, \texttt{phase2f}: 3/3, \texttt{phase2h}: 3/3, \texttt{phase2i}: 2/2 javított $N=4$ ellenpéldával, \texttt{phase3 v2}: 3/3); a modell-falszifikációs vizsgálatok (pl.\ az $m^*$-szabály 61,5\%-os hibája vagy a $\lambda>64$ Dyson-eltérés) külön tudományos eredményként szerepelnek, nem regressziós PASS-ként. A futtatási sorrend:
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.14em]
+  \item \texttt{python uitf\_v03\_core.py}, \texttt{uitf\_v03\_sim.py}, \texttt{uitf\_v03\_stress.py} (v0.3, \ref{fig:v03_profiles}--\ref{fig:v03_stress}. ábra).
+  \item \texttt{python uitf\_v04\_core.py}, \texttt{uitf\_v04\_sim.py}, \texttt{uitf\_v04\_falsification.py} (v0.4, \ref{fig:v04_buffer}--\ref{fig:v04_fals}. ábra).
+  \item \texttt{python uitf\_v05a\_core.py \&\& python uitf\_v05a\_pta\_bounds.py} (v0.5a, \ref{fig:v05a_orf}--\ref{fig:v05a_fmap}. ábra).
+  \item \texttt{python uitf\_v05b\_core.py \&\& python uitf\_v05b\_sim.py} (v0.5b, \ref{fig:v05b_ch}--\ref{fig:v05b_sem}. ábra).
+  \item \texttt{python uitf\_v06\_core.py \&\& python uitf\_v06\_arrow\_sim.py --outdir .} (v0.6.1 mag + Janus/Magnus, 6/6 + 10/10 PASS, \ref{fig:v06_fig1}--\ref{fig:v06_fig2}. ábra).
+  \item \texttt{python uitf\_v06\_spinlock\_study.py --outdir .} és \texttt{uitf\_v06\_spectral\_crossover.py --outdir .} (Phase 2b--2c, \ref{fig:v06_fig3}--\ref{fig:v06_fig4}. ábra).
+  \item \texttt{python uitf\_v06\_rigorous\_verification.py --outdir .}\\
+        és \texttt{python uitf\_v06\_phase2e\_resonance\_decomp.py --outdir .} (Phase 2d--2e, \ref{fig:v06_fig5}--\ref{fig:v06_fig6}. ábra).
+  \item \texttt{python uitf\_v06\_phase2f\_referee\_fixes.py --outdir .}\\
+        és \texttt{python uitf\_v06\_phase2g\_closure.py --outdir .} (Phase 2f--2g, \ref{fig:v06_fig7}--\ref{fig:v06_fig8}. ábra).
+  \item \texttt{python uitf\_v06\_phase2h\_final\_audit.py --outdir .} és \texttt{uitf\_v06\_phase2i\_audit.py} (Phase 2h--2i, \ref{fig:v06_fig9}--\ref{fig:v06_fig10}. ábra).
+  \item \texttt{python uitf\_v06\_phase3\_predictive\_validation.py --outdir .} (Phase 3 v2 prospektív validáció, 3/3 PASS, \ref{fig:v06_fig11}. ábra).
+  \item PDF fordítás offline: \texttt{tectonic -C UITF\_v06.tex}.
+\end{enumerate}
+
+% =============================================================================
+% HIVATKOZÁSOK
+% =============================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{page1983} D. N. Page and W. K. Wootters, Evolution without evolution: Dynamics described by stationary observables, Phys.\ Rev.\ D 27, 2885 (1983).
+\bibitem{peres1980} A. Peres, Measurement of time by quantum clocks, Am.\ J.\ Phys.\ 48, 552 (1980).
+\bibitem{zwolak2013} M. Zwolak and W. H. Zurek, Complementarity of quantum discord and classically accessible information, Sci.\ Rep.\ 3, 1729 (2013).
+\bibitem{agazie2023} G. Agazie et al.\ (NANOGrav Collaboration), The NANOGrav 15 yr Data Set: Evidence for a Gravitational-wave Background, ApJL 951, L8 (2023).
+\bibitem{chen2024} Z.-C. Chen, Y.-M. Wu, Y.-C. Bi, and Q.-G. Huang, Search for nontensorial gravitational-wave backgrounds in the NANOGrav 15-year data set, Phys.\ Rev.\ D 109, 084045 (2024).
+\bibitem{hu2025} Y. Hu, P.-P. Wang, Y.-J. Tan, and C.-G. Shao, Optimal statistic analysis for a stochastic gravitational-wave background with alternative polarizations in the NANOGrav 15-year dataset, Phys.\ Rev.\ D 111, 024042 (2025).
+\bibitem{porayko2014} N. K. Porayko and K. A. Postnov, Constraints on ultralight scalar dark matter with pulsar timing, Phys.\ Rev.\ D 90, 062008 (2014).
+\bibitem{smarra2023} C. Smarra et al.\ (EPTA Collaboration), Second Data Release from the European Pulsar Timing Array: Challenging the Ultralight Dark Matter Paradigm, Phys.\ Rev.\ Lett.\ 131, 171001 (2023).
+\bibitem{afzal2023} A. Afzal et al.\ (NANOGrav Collaboration), The NANOGrav 15 yr Data Set: Search for Signals from New Physics, ApJL 951, L11 (2023).
+\bibitem{smarra2024} C. Smarra et al., Constraints on conformal ultralight dark matter couplings from the European Pulsar Timing Array, Phys.\ Rev.\ D 110, 043033 (2024).
+\bibitem{bertotti2003} B. Bertotti, L. Iess, and P. Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425, 374 (2003).
+\bibitem{voisin2020} G. Voisin et al., An improved test of the strong equivalence principle with the pulsar in a triple star system, Astron.\ Astrophys.\ 638, A24 (2020).
+\bibitem{abbott2017} B. P. Abbott et al.\ (LIGO/Virgo, Fermi-GBM, INTEGRAL), Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A, ApJL 848, L13 (2017).
+\bibitem{giovannetti2014} V. Giovannetti, R. García-Patrón, N. J. Cerf, and A. S. Holevo, Ultimate classical communication rates of quantum optical channels, Nature Photonics 8, 796--800 (2014).
+\bibitem{merhav1994} N. Merhav, G. Kaplan, A. Lapidoth, and S. Shamai (Shitz), On information rates for mismatched decoders, IEEE Trans.\ Inf.\ Theory 40, 1953--1967 (1994).
+\bibitem{caves1994} C. M. Caves and P. D. Drummond, Quantum limits on bosonic communication rates, Rev.\ Mod.\ Phys.\ 66, 481--537 (1994).
+\bibitem{glauber1963} R. J. Glauber, Coherent and Incoherent States of the Radiation Field, Phys.\ Rev.\ 131, 2766 (1963).
+\bibitem{lachs1965} G. Lachs, Theoretical Aspects of Mixtures of Thermal and Coherent Radiation, Phys.\ Rev.\ 138, B1012 (1965).
+\bibitem{shannon1948} C. E. Shannon, A Mathematical Theory of Communication, Bell Syst.\ Tech.\ J. 27, 379 (1948).
+\bibitem{cover2006} T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley (2006).
+\bibitem{vass2026} K. Vass, Egységes Információs--Temporális Keretrendszer (UITF v0.1--v0.6.1), technikai whitepaper sorozat és kísérő kódbázis, \url{https://cvk.hu} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,7 @@
+# Python 3.9 compatibility profile (macbookneo)
+# All UITF scripts are syntactically Python 3.9-compatible.
+# Note: qutip is only required for v0.4 and v0.5b cross-checks (not for v0.6.1).
+numpy>=1.26,<2.0
+scipy>=1.11,<1.14
+matplotlib>=3.8,<3.10
+qutip>=5.0,<5.1

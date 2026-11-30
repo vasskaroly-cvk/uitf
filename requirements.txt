@@ -1,0 +1,6 @@
+# Reference execution environment (macmini2023, Python 3.15.2)
+# Exact versions used to generate the published v0.3-v0.6.1 figures and archives.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+qutip==5.3.1
