@@ -1,5 +1,7 @@
 # Unified Information–Temporal Framework (UITF v0.6.1)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698607.svg)](https://doi.org/10.5281/zenodo.24698607)
+
 **Author:** Károly Vass (Karesz) — [cvk.hu](https://cvk.hu) | ORCID: [0009-0008-8060-6892](https://orcid.org/0009-0008-8060-6892)  
 **Release:** `v0.6.1` (2026-11-30) — Complete reproducibility archive (code, numerical archives, 20 figures, and bilingual whitepaper)  
 **Whitepaper:** [English primary edition (`paper/UITF_v06.pdf`)](paper/UITF_v06.pdf) | [Hungarian companion edition (`paper/UITF_v06_hu.pdf`)](paper/UITF_v06_hu.pdf)
@@ -119,4 +121,7 @@ tectonic -C UITF_v06_hu.tex   # Hungarian companion edition
 - **Source code** (`code/*.py`, `run_all_v06.py`): **MIT License** (`LICENSE`).
 - **Whitepapers, numerical archives, and figures** (`paper/`, `data/`, `figures/`): **CC BY 4.0** (`LICENSE-CC-BY-4.0`).
 
-Use GitHub's **"Cite this repository"** button or `CITATION.cff` for citation metadata. Once archived on Zenodo, the versioned and concept DOIs will be recorded in `CITATION.cff` and this section.
+Use GitHub's **"Cite this repository"** button or `CITATION.cff` for citation metadata:
+
+- **Version `v0.6.1` DOI (frozen archive):** [10.5281/zenodo.24698608](https://doi.org/10.5281/zenodo.24698608)
+- **Concept DOI (always resolves to latest release):** [10.5281/zenodo.24698607](https://doi.org/10.5281/zenodo.24698607)
