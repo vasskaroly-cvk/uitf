@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this codebase (MIT), numerical archives, figures, or whitepapers (CC BY 4.0), please cite this release using the metadata below."
+message: "If you use this codebase (MIT), numerical archives, figures, or whitepapers (CC BY 4.0), please cite the preprint (preferred) and/or software archive below."
 type: software
 title: "Unified Information-Temporal Framework (UITF v0.6.1): Relational Information Arrow, Exact Packing Redundancy, and Zero-Fit Prospective Validation"
 version: "0.6.1"
@@ -21,3 +21,16 @@ keywords:
   - dynamical decoupling
   - dyson perturbation theory
   - reproducibility
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Unified Information-Temporal Framework (UITF v0.6.1): Relational Information Arrow, Exact Packing Redundancy, and Zero-Fit Prospective Validation"
+  authors:
+    - family-names: "Vass"
+      given-names: "Károly"
+      orcid: "https://orcid.org/0009-0008-8060-6892"
+  year: 2026
+  month: 11
+  doi: "10.5281/zenodo.24698976"
+  url: "https://doi.org/10.5281/zenodo.24698976"
+  notes: "Zenodo Preprint (English primary: UITF_v06.pdf; Hungarian companion: UITF_v06_hu.pdf). Concept DOI (all versions): 10.5281/zenodo.24698975."

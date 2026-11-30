@@ -1,6 +1,6 @@
 # Unified Information–Temporal Framework (UITF v0.6.1)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698607.svg)](https://doi.org/10.5281/zenodo.24698607)
+**Preprint:** [![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698975.svg)](https://doi.org/10.5281/zenodo.24698975) &nbsp; **Code & Data:** [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698607.svg)](https://doi.org/10.5281/zenodo.24698607)
 
 **Author:** Károly Vass (Karesz) — [cvk.hu](https://cvk.hu) | ORCID: [0009-0008-8060-6892](https://orcid.org/0009-0008-8060-6892)  
 **Release:** `v0.6.1` (2026-11-30) — Complete reproducibility archive (code, numerical archives, 20 figures, and bilingual whitepaper)  
@@ -123,5 +123,9 @@ tectonic -C UITF_v06_hu.tex   # Hungarian companion edition
 
 Use GitHub's **"Cite this repository"** button or `CITATION.cff` for citation metadata:
 
-- **Version `v0.6.1` DOI (frozen archive):** [10.5281/zenodo.24698608](https://doi.org/10.5281/zenodo.24698608)
-- **Concept DOI (always resolves to latest release):** [10.5281/zenodo.24698607](https://doi.org/10.5281/zenodo.24698607)
+- **Preprint / Whitepaper (primary citation, CC BY 4.0):**
+  - Version `v0.6.1` DOI: [10.5281/zenodo.24698976](https://doi.org/10.5281/zenodo.24698976)
+  - Concept DOI (all versions): [10.5281/zenodo.24698975](https://doi.org/10.5281/zenodo.24698975)
+- **Reproducibility Archive — Code, Data & Figures (MIT / CC BY 4.0):**
+  - Version `v0.6.1` DOI: [10.5281/zenodo.24698608](https://doi.org/10.5281/zenodo.24698608)
+  - Concept DOI (all versions): [10.5281/zenodo.24698607](https://doi.org/10.5281/zenodo.24698607)
